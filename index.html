@@ -596,8 +596,9 @@ body.ingame #langBar{display:none}
 .games{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:4px}
 .games .gamebtn{grid-column:span 2}
 .gamebtn.g-wolf .gi{color:#c9a7ff}
-.games .gamebtn.g-bunk{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;padding:10px}
-.games .gamebtn.g-bunk small{max-width:none}
+.games .gamebtn.g-bunk,.games .gamebtn.g-dict{grid-column:span 3;flex-direction:row;justify-content:center;gap:12px;padding:10px}
+.gamebtn.g-dict .gi{color:#ff8a7a}
+.games .gamebtn.g-bunk small,.games .gamebtn.g-dict small{max-width:none}
 .gamebtn.g-pine .gi{color:#e8c33a}
 /* ---- Бункер ---- */
 #table.bkhide{display:none}
@@ -1092,6 +1093,42 @@ body.tall .bk-fin{grid-template-columns:1fr}
 .frpop-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#6fe39a;transform-origin:left;animation:frbar linear forwards}
 @keyframes frbar{to{transform:scaleX(0)}}
 body.phone #frPops{top:auto;bottom:12px;right:12px;left:12px;width:auto}
+/* ---- Тайный диктатор ---- */
+.dcard{min-width:calc(40cqw*var(--k,1))}
+.dtracks{display:flex;flex-direction:column;gap:calc(.6cqw*var(--k,1));margin-top:calc(.9cqw*var(--k,1));align-items:center}
+.dtrack{display:flex;gap:calc(.45cqw*var(--k,1));padding:calc(.45cqw*var(--k,1));border-radius:10px}
+.dtrack.lib{background:rgba(60,130,230,.18);border:1px solid rgba(90,160,255,.4)}
+.dtrack.fas{background:rgba(220,60,50,.16);border:1px solid rgba(255,90,74,.4)}
+.dslot{width:calc(3.6cqw*var(--k,1));height:calc(4.8cqw*var(--k,1));border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:calc(1.6cqw*var(--k,1));
+  border:1px dashed rgba(255,255,255,.22);color:rgba(255,255,255,.55);position:relative;line-height:1}
+.dslot small{position:absolute;bottom:1px;font-size:calc(.75cqw*var(--k,1));font-weight:800;color:#ffb3a8;letter-spacing:.03em}
+.dslot.end{border-style:solid;border-color:rgba(255,255,255,.35)}
+.dslot.on{border:0;color:#fff;cursor:help}
+.dslot.on.lib{background:linear-gradient(160deg,#5aa7ff,#2161c2);box-shadow:0 2px 8px rgba(60,130,230,.6)}
+.dslot.on.fas{background:linear-gradient(160deg,#ff6a5a,#a8221a);box-shadow:0 2px 8px rgba(220,60,50,.6)}
+.dmeta{display:flex;gap:calc(1.2cqw*var(--k,1));justify-content:center;font-size:calc(1.05cqw*var(--k,1));color:#b9c8cc;margin-top:calc(.7cqw*var(--k,1));flex-wrap:wrap}
+.dtr{display:inline-flex;gap:3px;vertical-align:middle}.dtr i{width:calc(.9cqw*var(--k,1));height:calc(.9cqw*var(--k,1));border-radius:50%;border:1px solid #ffcf5a;display:inline-block}.dtr i.on{background:#ffcf5a}
+.dnews{margin-top:calc(.7cqw*var(--k,1));font-size:calc(1.25cqw*var(--k,1));font-weight:800;padding:calc(.4cqw*var(--k,1)) calc(1cqw*var(--k,1));border-radius:8px}
+.dnews.lib{background:rgba(60,130,230,.25);color:#cfe3ff}.dnews.fas{background:rgba(220,60,50,.25);color:#ffd2cc}
+.dtags{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);display:flex;gap:3px;white-space:nowrap;z-index:3}
+.dtag{font-size:clamp(9px,calc(.95cqw*var(--k,1)),12px);font-weight:800;padding:1px 6px;border-radius:7px;background:#1a2a30;border:1px solid rgba(255,255,255,.25)}
+.dtag.pres{background:#3a2a08;border-color:#f2b93b;color:#ffe08a}.dtag.chan{background:#0d2a40;border-color:#5aa7ff;color:#cfe3ff}
+.dtag.nom{background:#0d2a40;border-color:rgba(90,167,255,.6);color:#cfe3ff;opacity:.85}.dtag.lim,.dtag.inv{padding:1px 4px}
+.wrole.r-lib{color:#7fb8ff}.wrole.r-fas{color:#ff8a7a}.wrole.r-dict{color:#ff5a4a;text-shadow:0 0 6px rgba(255,60,40,.6)}
+.wrole.k-lib{color:#9cc8ff}.wrole.k-fas{color:#ff9d90}
+.rrcard.r-lib{border-color:#5aa7ff}.rrcard.r-fas{border-color:#ff5a4a}.rrcard.r-dict{border-color:#ff2a1a;box-shadow:0 0 40px rgba(255,40,20,.5),0 20px 60px rgba(0,0,0,.7)}
+.dcards{display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.dlaw{width:84px;height:112px;border-radius:10px;border:2px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:#fff;font-weight:800;font-size:12px;padding:6px;transition:transform .15s,box-shadow .15s}
+.dlaw i{font-style:normal;font-size:30px}
+.dlaw.lib{background:linear-gradient(160deg,#5aa7ff,#1d4f9e)}.dlaw.fas{background:linear-gradient(160deg,#ff6a5a,#8e1b14)}
+.dlaw:hover{transform:translateY(-5px)}
+.dlaw.disc:hover{box-shadow:0 0 0 3px #ff5a4a,0 8px 20px rgba(0,0,0,.5)}.dlaw.disc:hover::after{content:'✕';position:absolute}
+.dlaw.take:hover{box-shadow:0 0 0 3px #54e08a,0 8px 20px rgba(0,0,0,.5)}
+.dlaw.peek{cursor:default;width:66px;height:88px}.dlaw.peek:hover{transform:none}
+.dlaw{position:relative}
+.dchip{display:inline-block;padding:0 4px;border-radius:4px;margin:0 1px}.dchip.lib{background:#2a6ad0}.dchip.fas{background:#b3281f}
+.dlaw b{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+body.tall .dlaw{width:70px;height:92px}body.tall .dlaw b{font-size:9px}
 </style>
 </head>
 <body>
@@ -1562,6 +1599,97 @@ function presTitleFor(place, n) {
   if (n >= 4 && place === n - 2) return 'vs';
   return 'cit';
 }
+/* ---- Тайный диктатор ----
+   Роли: lib — либерал, fas — фашист, dict — диктатор. Колода: 6 синих (либеральных) и 11 красных (фашистских) законов.
+   Фазы: dnom — президент выдвигает канцлера, dvote — голосование, dpres — президент сбрасывает 1 из 3,
+   dchan — канцлер принимает 1 из 2 (или просит вето), dveto — президент отвечает на вето, dpower — особая сила президента. */
+const DICT_PHASES = ['dnom', 'dvote', 'dpres', 'dchan', 'dveto', 'dpower'];
+const DICT_LAW_N = { lib: 12, fas: 16 };            // сколько разных названий законов каждого цвета
+function dictFasCount(n) { return n <= 6 ? 1 : n <= 8 ? 2 : 3; }
+// сила президента за 1-й…5-й красный закон (6-й — победа фашистов)
+function dictPowers(n) { return n <= 6 ? [null, null, 'peek', 'kill', 'kill'] : n <= 8 ? [null, 'inv', 'spec', 'kill', 'kill'] : ['inv', 'inv', 'spec', 'kill', 'kill']; }
+const dictTeam = p => p && p.dRole === 'lib' ? 'lib' : 'fas';
+// насколько игрок подозрителен по истории правительств (чем больше — тем вероятнее фашист)
+function dictSusp(t, name) {
+  let s = 0;
+  for (const h of (t.dc.hist || [])) {
+    if (h.chaos) continue;
+    if (h.c === name) s += h.card === 'fas' ? 1.2 : -1;
+    if (h.p === name) s += h.card === 'fas' ? 0.8 : -0.6;
+  }
+  return s;
+}
+// что бот p точно знает про игрока: 'lib' | 'fas' | null
+function dictKnown(t, p, name) {
+  const q = t.players.find(x => x.name === name); if (!q || !q.dRole) return null;
+  if (q === p) return dictTeam(p);
+  if (p.dRole === 'fas' || (p.dRole === 'dict' && t.dc.n <= 6)) return dictTeam(q);
+  return (p.dKnow || {})[name] || null;
+}
+function botDictNominate(t, p) {
+  const el = t.dictEligible(); if (!el.length) return null;
+  const role = n => (t.players.find(q => q.name === n) || {}).dRole;
+  if (p.dRole !== 'lib') {
+    const d = el.find(n => role(n) === 'dict');
+    if (d && t.dc.fas >= 3 && dictKnown(t, p, d) === 'fas') return d;
+    const mates = el.filter(n => n !== p.name && dictKnown(t, p, n) === 'fas');
+    if (mates.length && Math.random() < 0.45) return pick(mates);
+  }
+  if (p.dRole === 'lib') { const good = el.filter(n => dictKnown(t, p, n) === 'lib'); if (good.length && Math.random() < 0.8) return pick(good); }
+  const pool = p.dRole === 'lib' ? el.filter(n => dictKnown(t, p, n) !== 'fas') : el.slice();
+  if (!pool.length) return pick(el);
+  pool.sort((a, b) => dictSusp(t, a) - dictSusp(t, b) + (Math.random() - .5) * .8);
+  return pool[0];
+}
+function botDictVote(t, p) {
+  const D = t.dc, c = D.nominee, pr = D.pres;
+  if (D.track >= 2) return true;                                  // ещё один провал — и случайный закон
+  const kc = dictKnown(t, p, c), kp = dictKnown(t, p, pr);
+  if (p.dRole === 'lib') {
+    if (kc === 'fas' || kp === 'fas') return false;
+    if (kc === 'lib') return true;
+    if (D.fas >= 3 && dictSusp(t, c) > 0.3) return false;          // после 3-го красного — осторожно: вдруг это диктатор
+    const s = dictSusp(t, c) + dictSusp(t, pr) * 0.6;
+    return s < 1 ? Math.random() < 0.85 : Math.random() < 0.25;
+  }
+  const cr = (t.players.find(q => q.name === c) || {}).dRole;
+  if (D.fas >= 3 && cr === 'dict' && p.dRole === 'fas') return true;
+  if ((kc === 'fas' && c !== p.name) || (kp === 'fas' && pr !== p.name)) return Math.random() < 0.85;
+  if (c === p.name || pr === p.name) return true;
+  return Math.random() < 0.6;
+}
+// президент: какую из 3 карт сбросить (индекс)
+function botDictDiscard(t, p) {
+  const h = t.dc.hand;
+  let want = p.dRole === 'lib' ? 'fas' : 'lib';
+  if (p.dRole !== 'lib' && t.dc.fas < 2 && Math.random() < 0.3) want = 'fas';   // иногда прикидывается честным
+  const i = h.indexOf(want); return i >= 0 ? i : 0;
+}
+// канцлер: какую из 2 карт принять (индекс)
+function botDictEnact(t, p) {
+  const h = t.dc.hand;
+  let want = p.dRole === 'lib' ? 'lib' : 'fas';
+  if (p.dRole === 'dict' && t.dc.fas < 3) want = 'lib';
+  if (p.dRole === 'fas' && t.dc.fas < 2 && Math.random() < 0.25) want = 'lib';
+  const i = h.indexOf(want); return i >= 0 ? i : 0;
+}
+const botDictWantVeto = (t, p) => p.dRole === 'lib' && t.dc.hand.every(c => c === 'fas');
+const botDictVetoAns = (t, p) => p.dRole === 'lib' && (t.dc.passed || []).every(c => c === 'fas');
+function botDictPower(t, p) {
+  const D = t.dc, pw = D.power;
+  if (pw === 'peek') return '';
+  const others = t.players.filter(q => q.alive && q.dRole && q !== p && (pw !== 'inv' || !q.dInvd));
+  if (!others.length) return '';
+  const known = n => dictKnown(t, p, n), bySusp = (a, b) => dictSusp(t, b.name) - dictSusp(t, a.name);
+  if (p.dRole === 'lib') {
+    if (pw === 'kill') { const f = others.find(q => known(q.name) === 'fas'); return (f || others.filter(q => known(q.name) !== 'lib').sort(bySusp)[0] || others[0]).name; }
+    if (pw === 'spec') { const g = others.filter(q => known(q.name) === 'lib'); return (g.length ? pick(g) : others.sort(bySusp).reverse()[0]).name; }
+    return (others.filter(q => !known(q.name)).sort(bySusp)[0] || others[0]).name;
+  }
+  if (pw === 'kill') { const l = others.filter(q => known(q.name) !== 'fas'); return pick(l.length ? l : others).name; }
+  if (pw === 'spec') { const m = others.filter(q => known(q.name) === 'fas'); if (m.length) return pick(m).name; }
+  return pick(others).name;
+}
 /* ---- Оборотни ----
    Роли: wolf — оборотень, vill — житель, seer — провидица, witch — ведьма, hunter — охотник. */
 const WOLF_PHASES = ['wnight', 'wwitch', 'whunter', 'wday', 'wvote'];
@@ -1928,7 +2056,7 @@ const BK_KEYS = ['prof', 'bio', 'health', 'hobby', 'phobia', 'trait', 'bag', 'fa
 const BK_ACTS = { swapProf: 1, swapBag: 1, reveal: 1, heal: 1, curse: 1, age: 1, double: 0, immune: 0, upgrade: 0 };
 const BK_FATES = 8;   // сколько вариантов «судьбы» у изгнанных (тексты — в переводах)
 const BK_PHASES = ['breveal', 'btalk', 'bvote'];
-const MAX_PLAYERS = { wolf: 12, bunk: 16 };
+const MAX_PLAYERS = { wolf: 12, bunk: 16, dict: 10 };
 // раздать карточки: профессии, хобби и т. д. не повторяются, здоровых может быть несколько
 function bkDeal(n) {
   const R = k => Math.floor(Math.random() * k);
@@ -2079,13 +2207,14 @@ class PokerTable {
   }
 
   /* ---- служебное ---- */
-  get inPlay() { return ['preflop', 'flop', 'discard', 'turn', 'river', 'bj', 'trade', 'pres', ...WOLF_PHASES, ...BK_PHASES].includes(this.phase); }
+  get inPlay() { return ['preflop', 'flop', 'discard', 'turn', 'river', 'bj', 'trade', 'pres', ...WOLF_PHASES, ...BK_PHASES, ...DICT_PHASES].includes(this.phase); }
   get isPres() { return this.settings.game === 'pres'; }
   get isWolf() { return this.settings.game === 'wolf'; }
   get isBunk() { return this.settings.game === 'bunk'; }
+  get isDict() { return this.settings.game === 'dict'; }
   // сколько мест за столом: покер, блэкджек и Король — 9, Оборотни — 12, Бункер — 16
   get maxPlayers() { return MAX_PLAYERS[this.settings.game] || 9; }
-  get noChips() { return this.isPres || this.isWolf || this.isBunk; }
+  get noChips() { return this.isPres || this.isWolf || this.isBunk || this.isDict; }
   // лог хранит коды и параметры — текст собирает каждый игрок на своём языке
   addLog(k, p = {}) { this.log.push({ k, p }); this.logTotal = (this.logTotal || 0) + 1; if (this.log.length > 120) this.log.shift(); }
   changed() { this.onChange(); }
@@ -2195,6 +2324,7 @@ class PokerTable {
   stillIn(q) {
     if (this.isWolf) return !!q.role && !!q.alive;
     if (this.isBunk) return !!q.bk && !q.bkOut;
+    if (this.isDict) return !!q.dRole && !!q.alive;
     if (this.isPres) return true;
     return q.stack > 0 || (q.inHand && !q.folded);
   }
@@ -2214,6 +2344,7 @@ class PokerTable {
     if (w) {
       if (this.isWolf) this.wwin = w.role === 'wolf' ? 'wolf' : 'vill';
       if (this.isBunk && this.bk) this.bk.final = bkScore([w], this.bk);
+      if (this.isDict) { this.dwin = dictTeam(w); this.dhow = 'left'; }
       if (!this.noChips) {
         // все фишки со стола (и из банка) — победителю
         const all = this.players.reduce((sum, q) => sum + q.stack + q.total, 0);
@@ -2234,7 +2365,7 @@ class PokerTable {
     const bb = int(s.bb, sb, 2000000, Math.max(sb, cur.bb));
     const turnTime = int(s.turnTime, 0, 300, cur.turnTime);
     const ante = int(s.ante, 1, 1000000, cur.ante);
-    const game = ['holdem', 'omaha', 'pine', 'bj', 'pres', 'wolf', 'bunk'].includes(s.game) ? s.game : cur.game;
+    const game = ['holdem', 'omaha', 'pine', 'bj', 'pres', 'wolf', 'bunk', 'dict'].includes(s.game) ? s.game : cur.game;
     if (this.players.length > (MAX_PLAYERS[game] || 9)) return { k: 'tooManyFor', p: { n: MAX_PLAYERS[game] || 9 } };
     const rounds = int(s.rounds, 1, 30, cur.rounds || 5);
     const talkTime = int(s.talkTime, 0, 900, cur.talkTime ?? 120);
@@ -2276,7 +2407,7 @@ class PokerTable {
   addChat(id, text) {
     const p = this.find(id); if (!p) return;
     text = String(text || '').trim().slice(0, 200); if (!text) return;
-    const rc = ['bj', 'pres', 'wolf', 'bunk'].includes(this.settings.game) ? 'bj' : 'poker';
+    const rc = ['bj', 'pres', 'wolf', 'bunk', 'dict'].includes(this.settings.game) ? 'bj' : 'poker';
     this.chat.push({ name: p.name, text, uid: p.uid || null, r: p.ratings && typeof p.ratings[rc] === 'number' ? p.ratings[rc] : null }); this.chatTotal = (this.chatTotal || 0) + 1;
     if (this.chat.length > 100) this.chat.shift();
     this.changed();
@@ -2300,6 +2431,10 @@ class PokerTable {
     return r.filter(x => !gone.has(x.name)).concat(r.filter(x => gone.has(x.name)).sort((a, b) => gone.get(b.name) - gone.get(a.name)).map(x => ({ ...x, win: false, left: true })));
   }
   placesRaw() {
+    if (this.isDict) {
+      const win = p => !!this.dwin && dictTeam(p) === this.dwin;
+      return this.players.filter(p => p.dRole).map(p => ({ name: p.name, role: p.dRole, alive: !!p.alive, win: win(p) })).sort((a, b) => b.win - a.win);
+    }
     if (this.isBunk) {
       // в бункере — победители; изгнанные ниже, кто продержался дольше — выше
       return this.players.filter(p => p.bk).slice().sort((a, b) => (a.bkOut ? 1 : 0) - (b.bkOut ? 1 : 0) || (b.bkOutAt || 0) - (a.bkOutAt || 0))
@@ -2339,7 +2474,7 @@ class PokerTable {
     this.busts = []; this.stats = { bigPot: null, best: null };
     this.handNo = 0; this.dealerIdx = -1; this.result = null;
     this.history = []; this.snapshot(0);
-    this.addLog(s.game === 'bj' ? 'newGameBj' : s.game === 'pres' ? 'newGamePres' : s.game === 'wolf' ? 'startedWolf' : s.game === 'bunk' ? 'startedBunk' : 'newGame', { stack: s.startStack, sb: s.sb, bb: s.bb, ante: s.ante, n: s.rounds });
+    this.addLog(s.game === 'bj' ? 'newGameBj' : s.game === 'pres' ? 'newGamePres' : s.game === 'wolf' ? 'startedWolf' : s.game === 'bunk' ? 'startedBunk' : s.game === 'dict' ? 'startedDict' : 'newGame', { stack: s.startStack, sb: s.sb, bb: s.bb, ante: s.ante, n: s.rounds });
     this.startHand(); return null;
   }
   // После конца игры хост может вернуть всех в лобби и выбрать другую игру
@@ -2363,8 +2498,9 @@ class PokerTable {
     this.markGame(); this.clearForfeits();
     for (const p of this.players) { p.stack = this.noChips ? 0 : s.startStack; p.pts = 0; p.title = null; p.finish = null; }
     if ((this.isWolf || this.isBunk) && this.players.length < 4) return 'need4';
+    if (this.isDict && this.players.length < 5) return 'need5';
     this.snapshot(0);
-    this.addLog(s.game === 'bj' ? 'startedBj' : s.game === 'pres' ? 'startedPres' : s.game === 'wolf' ? 'startedWolf' : s.game === 'bunk' ? 'startedBunk' : 'started', { stack: s.startStack, sb: s.sb, bb: s.bb, ante: s.ante, game: s.game, n: s.rounds });
+    this.addLog(s.game === 'bj' ? 'startedBj' : s.game === 'pres' ? 'startedPres' : s.game === 'wolf' ? 'startedWolf' : s.game === 'bunk' ? 'startedBunk' : s.game === 'dict' ? 'startedDict' : 'started', { stack: s.startStack, sb: s.sb, bb: s.bb, ante: s.ante, game: s.game, n: s.rounds });
     this.startHand(); return null;
   }
   startHand() {
@@ -2385,7 +2521,7 @@ class PokerTable {
     const inHand = p => p.inHand;
     const count = this.players.filter(inHand).length;
     this.board = []; this.toAct = -1; this.currentBet = 0;
-    if (count < 2 || ((this.isWolf || this.isBunk) && count < 4)) {
+    if (count < 2 || ((this.isWolf || this.isBunk) && count < 4) || (this.isDict && count < 5)) {
       const withChips = this.players.filter(p => p.stack > 0);
       // все фишки у одного игрока — конец игры, показываем экран победы
       if (withChips.length === 1 && this.players.length >= 2 && this.handNo > 0) {
@@ -2398,6 +2534,7 @@ class PokerTable {
     this.result = null; this.handNo++;
     if (this.isWolf) { this.wolfStart(); return; }
     if (this.isBunk) { this.bunkStart(); return; }
+    if (this.isDict) { this.dictStart(); return; }
     for (const p of this.players) if (p.inHand) this.stat(p, 'hands');
     this.deck = shuffle(makeDeck());
     this.dealerIdx = this.nextIdx(this.dealerIdx, inHand);
@@ -2482,6 +2619,7 @@ class PokerTable {
     if (this.settings.game === 'bj') return this.bjAct(id, type, auto, timedOut);
     if (this.isWolf) return this.wolfAct(id, type, amount);
     if (this.isBunk) return this.bunkAct(id, type, amount);
+    if (this.isDict) return this.dictAct(id, type, amount);
     if (type === 'discard') return this.discard(id, amount);
     if (type === 'give') return this.tradeGive(id, amount);
     if (this.isPres) return this.presAct(id, type, amount, auto, timedOut);
@@ -2734,6 +2872,7 @@ class PokerTable {
     if (!this.pending.has(p.name)) return;
     if (this.isWolf) { this.wolfAuto(p); return; }
     if (this.isBunk) { this.bunkAuto(p); return; }
+    if (this.isDict) { this.dictAuto(p); return; }
     if (this.phase === 'discard') this.discard(p.id, pineAutoDiscard(p.hole, this.board), true);
     else if (this.phase === 'trade') this.tradeGive(p.id, presWorst(p.hole, this.pendInfo[p.name].n, false), true);
   }
@@ -3077,6 +3216,247 @@ class PokerTable {
       })),
     };
   }
+  /* ---- Тайный диктатор ---- */
+  dictStart() {
+    const ps = this.players.filter(p => p.inHand);
+    const n = ps.length, f = dictFasCount(n);
+    const roles = shuffle(['dict', ...Array(f).fill('fas'), ...Array(n - f - 1).fill('lib')]);
+    for (const p of this.players) { p.dRole = null; p.alive = false; p.dKnow = null; p.dInvd = false; }
+    ps.forEach((p, i) => {
+      p.dRole = roles[i]; p.alive = true; p.dKnow = {};
+      this.stat(p, p.dRole === 'lib' ? 'asLib' : p.dRole === 'fas' ? 'asFas' : 'asDict');
+    });
+    this.dc = { n, f, lib: 0, fas: 0, track: 0, deck: shuffle([...Array(6).fill('lib'), ...Array(11).fill('fas')]), disc: [],
+      pres: pick(ps).name, nominee: null, chan: null, lastP: null, lastC: null, votes: {}, lastVotes: null, hand: [], passed: null,
+      power: null, peek: null, laws: [], used: { lib: [], fas: [] }, hist: [], round: 0, step: 0, specTo: null, rotFrom: null,
+      vetoDenied: false, lastInv: null, lastKill: null };
+    this.dwin = null; this.dhow = null;
+    this.addLog('dRoles', { n, w: f });
+    this.dictNominate(true);
+  }
+  dictAlive() { return this.players.filter(p => p.alive && p.dRole); }
+  dictNextAlive(name) {
+    const ps = this.players, i = ps.findIndex(p => p.name === name);
+    for (let k = 1; k <= ps.length; k++) { const q = ps[(i + k) % ps.length]; if (q.alive && q.dRole) return q.name; }
+    return name;
+  }
+  // кого президент может выдвинуть канцлером: не себя, не прошлого канцлера и (если живых больше 5) не прошлого президента
+  dictEligible() {
+    const D = this.dc, alive = this.dictAlive();
+    const el = alive.filter(p => p.name !== D.pres && p.name !== D.lastC && !(alive.length > 5 && p.name === D.lastP)).map(p => p.name);
+    return el.length ? el : alive.filter(p => p.name !== D.pres).map(p => p.name);
+  }
+  dictPhase(ph, pend, sec) {
+    this.phase = ph; this.toAct = -1; this.dc.step++;
+    this.pending = new Set(pend);
+    this.clearTimer('turn'); this.clearTimer('auto'); this.turnDeadline = 0;
+    if (sec > 0) {
+      const st = this.dc.step;
+      this.turnDeadline = Date.now() + sec * 1000;
+      this.timers.turn = setTimeout(() => { this.timers.turn = null; if (this.dc && this.dc.step === st && this.phase === ph) this.dictTimeout(); }, sec * 1000);
+    }
+    this.scheduleMultiAuto();
+    this.changed();
+  }
+  dictTimeout() {
+    for (const name of [...this.pending]) {
+      const p = this.players.find(q => q.name === name); if (!p || !this.pending.has(name)) continue;
+      p.timeouts++;
+      if (p.timeouts >= 2 && !p.sitOut && !p.isBot) { p.sitOut = true; this.addLog('twiceTimeout', { name: p.name }); }
+      this.dictAuto(p);
+    }
+  }
+  dictNominate(first) {
+    const D = this.dc;
+    if (!first) {
+      if (D.specTo) { D.pres = D.specTo; D.specTo = null; }                         // внеочередные выборы
+      else if (D.rotFrom) { D.pres = this.dictNextAlive(D.rotFrom); D.rotFrom = null; }   // после них — дальше по кругу
+      else D.pres = this.dictNextAlive(D.pres);
+    }
+    D.round++; D.nominee = null; D.chan = null; D.votes = {}; D.hand = []; D.passed = null; D.power = null; D.peek = null; D.vetoDenied = false;
+    const pr = this.players.find(p => p.name === D.pres);
+    if (pr) this.stat(pr, 'presT');
+    this.addLog('dRound', { n: D.round, name: D.pres });
+    this.dictPhase('dnom', [D.pres], this.settings.talkTime);
+  }
+  dictVoteEnd() {
+    const D = this.dc, alive = this.dictAlive();
+    const ja = alive.filter(p => D.votes[p.name] === true).length, nein = alive.length - ja;
+    D.lastVotes = { r: D.round, v: { ...D.votes }, ok: ja > alive.length / 2 };
+    if (ja > alive.length / 2) {
+      this.addLog('dElected', { a: D.pres, name: D.nominee, ja, nein });
+      const c = this.players.find(p => p.name === D.nominee);
+      if (D.fas >= 3 && c && c.dRole === 'dict') { this.stat(c, 'dictElected'); this.dictWin('fas', 'dict'); return; }
+      D.chan = D.nominee; D.lastP = D.pres; D.lastC = D.nominee; D.track = 0;
+      if (c) this.stat(c, 'chanT');
+      this.dictRefill();
+      D.hand = D.deck.splice(0, 3);
+      this.dictPhase('dpres', [D.pres], this.settings.turnTime);
+    } else {
+      this.addLog('dRejected', { a: D.pres, name: D.nominee, ja, nein });
+      this.dictFail();
+    }
+  }
+  // правительство не сформировано: счётчик выборов +1, на третьем — принимается верхний закон колоды
+  dictFail() {
+    const D = this.dc; D.track++;
+    if (D.track >= 3) {
+      D.track = 0; this.dictRefill();
+      const card = D.deck.shift();
+      D.lastP = null; D.lastC = null;
+      this.addLog('dChaos');
+      if (this.dictEnact(card, true)) return;
+    }
+    this.dictNominate();
+  }
+  dictRefill() { const D = this.dc; if (D.deck.length < 3) { D.deck = shuffle(D.deck.concat(D.disc)); D.disc = []; this.addLog('dShuffle'); } }
+  // принять закон; true — игра закончилась или президент получил силу (дальше не идём)
+  dictEnact(card, chaos) {
+    const D = this.dc;
+    const free = Array.from({ length: DICT_LAW_N[card] }, (_, i) => i).filter(i => !D.used[card].includes(i));
+    const i = free.length ? pick(free) : randInt(DICT_LAW_N[card]);
+    D.used[card].push(i);
+    D[card]++;
+    D.laws.push({ c: card, i, r: D.round, chaos: !!chaos });
+    D.hist.push({ r: D.round, p: chaos ? null : D.pres, c: chaos ? null : D.chan, card, chaos: !!chaos });
+    this.addLog(card === 'lib' ? 'dLawLib' : 'dLawFas', { law: { c: card, i }, name: chaos ? '' : D.chan });
+    if (!chaos) { const c = this.players.find(p => p.name === D.chan); if (c) this.stat(c, card === 'lib' ? 'libLaws' : 'fasLaws'); }
+    if (D.lib >= 5) { this.dictWin('lib', 'laws'); return true; }
+    if (D.fas >= 6) { this.dictWin('fas', 'laws'); return true; }
+    this.dictRefill();
+    if (!chaos && card === 'fas') {
+      const pw = dictPowers(D.n)[D.fas - 1];
+      if (pw) {
+        D.power = pw; if (pw === 'peek') D.peek = D.deck.slice(0, 3);
+        this.addLog('dPower', { name: D.pres, pw });
+        this.dictPhase('dpower', [D.pres], this.settings.turnTime);
+        return true;
+      }
+    }
+    return false;
+  }
+  dictWin(team, how) {
+    this.dwin = team; this.dhow = how;
+    this.clearAllTimers(); this.pending = new Set(); this.toAct = -1;
+    for (const p of this.players) if (p.dRole && dictTeam(p) === team) this.stat(p, team === 'lib' ? 'libWins' : 'fasWins');
+    this.addLog(team === 'lib' ? (how === 'kill' ? 'dWinKill' : 'dWinLib') : (how === 'dict' ? 'dWinDict' : 'dWinFas'));
+    this.phase = 'gameover';
+    this.changed();
+  }
+  dictAct(id, type, arg) {
+    const p = this.find(id); if (!p) return 'notSeated';
+    if (!DICT_PHASES.includes(this.phase)) return 'cantActNow';
+    if (!this.pending.has(p.name)) return 'notYourTurn';
+    const D = this.dc; p.timeouts = 0;
+    switch (type) {
+      case 'dnom': {
+        if (this.phase !== 'dnom') return 'cantActNow';
+        if (!this.dictEligible().includes(arg)) return 'dBadTarget';
+        D.nominee = arg; D.votes = {};
+        this.addLog('dNom', { a: p.name, name: arg });
+        this.dictPhase('dvote', this.dictAlive().map(q => q.name), this.settings.turnTime);
+        return null;
+      }
+      case 'dvote': {
+        if (this.phase !== 'dvote') return 'cantActNow';
+        D.votes[p.name] = !!arg; this.pending.delete(p.name);
+        if (!this.pending.size) this.dictVoteEnd(); else this.changed();
+        return null;
+      }
+      case 'ddisc': {
+        if (this.phase !== 'dpres') return 'cantActNow';
+        const i = Number(arg); if (!(Number.isInteger(i) && i >= 0 && i < D.hand.length)) return 'cantActNow';
+        D.disc.push(D.hand.splice(i, 1)[0]); D.passed = D.hand.slice();
+        this.dictPhase('dchan', [D.chan], this.settings.turnTime);
+        return null;
+      }
+      case 'denact': {
+        if (this.phase !== 'dchan') return 'cantActNow';
+        const i = Number(arg); if (!(Number.isInteger(i) && i >= 0 && i < D.hand.length)) return 'cantActNow';
+        const card = D.hand.splice(i, 1)[0]; D.disc.push(...D.hand); D.hand = [];
+        this.pending.delete(p.name);
+        if (!this.dictEnact(card, false)) this.dictNominate();
+        return null;
+      }
+      case 'dveto': {
+        if (this.phase !== 'dchan' || D.fas < 5 || D.vetoDenied) return 'cantActNow';
+        this.addLog('dVetoAsk', { name: p.name });
+        this.dictPhase('dveto', [D.pres], this.settings.turnTime);
+        return null;
+      }
+      case 'dvetoans': {
+        if (this.phase !== 'dveto') return 'cantActNow';
+        if (arg) { this.addLog('dVetoYes', { name: p.name }); D.disc.push(...D.hand); D.hand = []; this.pending = new Set(); this.dictFail(); }
+        else { this.addLog('dVetoNo', { name: p.name }); D.vetoDenied = true; this.dictPhase('dchan', [D.chan], this.settings.turnTime); }
+        return null;
+      }
+      case 'dpow': {
+        if (this.phase !== 'dpower') return 'cantActNow';
+        if (D.power === 'peek') { this.addLog('dPeekDone', { name: p.name }); D.power = null; D.peek = null; this.pending.delete(p.name); this.dictNominate(); return null; }
+        const tg = this.players.find(q => q.name === arg && q.alive && q.dRole && q !== p);
+        if (!tg || (D.power === 'inv' && tg.dInvd)) return 'dBadTarget';
+        this.pending.delete(p.name);
+        if (D.power === 'inv') {
+          tg.dInvd = true; p.dKnow[tg.name] = dictTeam(tg); D.lastInv = { a: p.name, name: tg.name, r: D.round };
+          this.stat(p, 'invs'); this.addLog('dInv', { a: p.name, name: tg.name });
+        } else if (D.power === 'spec') {
+          D.specTo = tg.name; D.rotFrom = p.name;
+          this.addLog('dSpec', { a: p.name, name: tg.name });
+        } else if (D.power === 'kill') {
+          tg.alive = false; D.lastKill = { a: p.name, name: tg.name, r: D.round };
+          this.stat(p, 'kills'); this.stat(tg, 'killed');
+          this.addLog('dKill', { a: p.name, name: tg.name });
+          if (tg.dRole === 'dict') { this.dictWin('lib', 'kill'); return null; }
+        }
+        D.power = null; this.dictNominate();
+        return null;
+      }
+    }
+    return 'cantActNow';
+  }
+  // за отключившегося, отошедшего или по таймеру
+  dictAuto(p) {
+    if (!this.pending.has(p.name)) return;
+    const D = this.dc;
+    switch (this.phase) {
+      case 'dnom': { const n = botDictNominate(this, p) || this.dictEligible()[0]; if (n) this.dictAct(p.id, 'dnom', n); break; }
+      case 'dvote': this.dictAct(p.id, 'dvote', true); break;
+      case 'dpres': this.dictAct(p.id, 'ddisc', randInt(D.hand.length)); break;
+      case 'dchan': this.dictAct(p.id, 'denact', randInt(D.hand.length)); break;
+      case 'dveto': this.dictAct(p.id, 'dvetoans', false); break;
+      case 'dpower': this.dictAct(p.id, 'dpow', botDictPower(this, p)); break;
+    }
+  }
+  dictView(id) {
+    const D = this.dc; if (!D) return null;
+    const me = this.find(id) || null, over = this.phase === 'gameover';
+    const seesTeam = me && (me.dRole === 'fas' || (me.dRole === 'dict' && D.n <= 6));
+    const roleOf = p => {
+      if (!p.dRole) return null;
+      if (over || (me && p.id === me.id)) return p.dRole;
+      if (seesTeam && p.dRole !== 'lib') return p.dRole;
+      return null;
+    };
+    const isPres = !!me && me.name === D.pres, isChan = !!me && me.name === D.chan;
+    return {
+      n: D.n, f: D.f, lib: D.lib, fas: D.fas, track: D.track, deck: D.deck.length, disc: D.disc.length, round: D.round,
+      powers: dictPowers(D.n), vetoOn: D.fas >= 5 && !D.vetoDenied,
+      pres: D.pres, nominee: D.nominee, chan: D.chan, lastP: D.lastP, lastC: D.lastC,
+      lastVotes: D.lastVotes && D.lastVotes.r === D.round && this.phase !== 'dvote' ? D.lastVotes : null,
+      hand: (this.phase === 'dpres' && isPres) || (this.phase === 'dchan' && isChan) ? D.hand.slice() : null,
+      passed: isPres && (this.phase === 'dchan' || this.phase === 'dveto') ? (D.passed || []).slice() : null,
+      power: this.phase === 'dpower' ? D.power : null,
+      peek: this.phase === 'dpower' && isPres ? D.peek : null,
+      laws: D.laws.slice(), hist: D.hist.slice(-10),
+      elig: this.phase === 'dnom' ? this.dictEligible() : null,
+      lastInv: D.lastInv, lastKill: D.lastKill,
+      win: this.dwin || null, how: this.dhow || null,
+      players: Object.fromEntries(this.players.map(p => [p.id, {
+        role: roleOf(p), alive: !!p.alive, inGame: !!p.dRole, inv: !!p.dInvd, know: me && me.dKnow ? me.dKnow[p.name] || null : null,
+        voted: this.phase === 'dvote' && D.votes[p.name] !== undefined,
+      }])),
+    };
+  }
   /* ---- Оборотни ---- */
   wolfStart() {
     const ps = this.players.filter(p => p.inHand);
@@ -3349,6 +3729,7 @@ class PokerTable {
       pending: this.isWolf && WOLF_PHASES.includes(this.phase) ? this.wolfView(id).pending : [...this.pending].map(n => (this.players.find(p => p.name === n) || {}).id).filter(Boolean),
       wolf: this.isWolf && this.wday ? this.wolfView(id) : null,
       bunk: this.isBunk && this.bk ? this.bunkView(id) : null,
+      dict: this.isDict && this.dc ? this.dictView(id) : null,
       myTrade: (() => { const me = this.find(id); const x = me && this.pending.has(me.name) && this.pendInfo[me.name]; return x ? { n: x.n, to: x.to } : null; })(),
       myStats: (() => { const me = this.find(id); return me && me.st ? me.st : null; })(),
       pile: this.pile.slice(), pileBy: this.pile.length ? P(this.pileBy) : null, pileKey: this.pileKey || 0, revo: this.revo,
@@ -3358,7 +3739,7 @@ class PokerTable {
         id: p.id, name: p.name, stack: p.stack, bet: p.bet, connected: p.connected, sitOut: p.sitOut,
         left: !!p.left, ffLeft: p.discAt && !p.left && !p.connected ? Math.max(0, this.forfeitMs - (Date.now() - p.discAt)) : 0,
         inHand: p.inHand, folded: p.folded, allIn: p.allIn, last: p.last, isHost: p.id === 'host', isBot: !!p.isBot, botLevel: p.botLevel || null,
-        uid: p.uid || null, rating: (() => { const c = ['bj', 'pres', 'wolf', 'bunk'].includes(this.settings.game) ? 'bj' : 'poker'; return p.ratings && typeof p.ratings[c] === 'number' ? p.ratings[c] : null; })(),
+        uid: p.uid || null, rating: (() => { const c = ['bj', 'pres', 'wolf', 'bunk', 'dict'].includes(this.settings.game) ? 'bj' : 'poker'; return p.ratings && typeof p.ratings[c] === 'number' ? p.ratings[c] : null; })(),
         voice: !!p.voice, vmute: !!p.vmute,
         pts: p.pts || 0, title: p.title || null, finish: p.finish, got: p.id === id ? p.got : null,
         cardCount: p.hole.length,
@@ -3534,6 +3915,63 @@ const I18N = {
     vcJoin: 'Голос', vcJoinT: 'Войти в голосовой чат', vcMute: 'Выключить микрофон', vcUnmute: 'Включить микрофон', vcLeave: 'Выйти из голосового чата',
     vcNight: 'Ночь — сейчас тебя слышат только те, кому можно', vcNoMic: 'Нет доступа к микрофону — разреши его в настройках браузера', vcNoSupport: 'Браузер не даёт доступ к микрофону (сайт должен быть по https)',
     vcInTag: 'в голосовом чате', vcMutedTag: 'микрофон выключен',
+    gDict: 'Тайный диктатор', gDictD: 'Принимай законы и вычисли тайного диктатора',
+    role_lib: 'Либерал', role_fas: 'Фашист', role_dict: 'Диктатор',
+    rd_lib: 'Прими 5 либеральных законов или казни Диктатора. Ты никого не знаешь — доверяй с умом.',
+    rd_fas: 'Протащи 6 фашистских законов или сделай Диктатора канцлером после 3-го красного закона. Ты знаешь своих.',
+    rd_dict: 'Притворяйся честным либералом. Если тебя выберут канцлером после 3-го красного закона — фашисты победят.',
+    dDictAlone: 'Ты не знаешь своих фашистов — но они знают тебя',
+    'l.startedDict': 'Игра началась: Тайный диктатор', 'l.dRoles': 'Роли розданы: игроков {n}, фашистов {w} и тайный Диктатор',
+    'l.dRound': '🎩 Раунд {n}. Президент — {name}', 'l.dNom': '{a} выдвигает канцлером {name}',
+    'l.dElected': '✅ Правительство избрано ({ja} за, {nein} против): {a} и {name}', 'l.dRejected': '❌ Правительство {a} и {name} не прошло ({ja} за, {nein} против)',
+    'l.dChaos': '🌀 Три провала подряд — народ в ярости, принимается верхний закон колоды', 'l.dShuffle': '🔀 Колода законов перемешана',
+    'l.dLawLib': '🕊️ Принят либеральный закон: «{law}»', 'l.dLawFas': '🦅 Принят фашистский закон: «{law}»',
+    'l.dPower': '⚡ {name} получает силу: {pw}', 'l.dPeekDone': '👁️ {name} подсмотрел верхние законы',
+    'l.dInv': '🔍 {a} проверил партию игрока {name}', 'l.dSpec': '🎯 {a} назначил следующим президентом {name}', 'l.dKill': '🔫 {a} казнил игрока {name}',
+    'l.dVetoAsk': '✋ Канцлер {name} предлагает вето', 'l.dVetoYes': '✋ {name} согласился: оба закона отменены', 'l.dVetoNo': '🚫 {name} отказал в вето — канцлер должен принять закон',
+    'l.dWinLib': '🕊️ Либералы победили: принято 5 либеральных законов!', 'l.dWinFas': '🦅 Фашисты победили: принято 6 фашистских законов!',
+    'l.dWinDict': '💀 Диктатор стал канцлером — фашисты победили!', 'l.dWinKill': '🔫 Диктатор казнён — либералы победили!',
+    'e.need5': 'Для Тайного диктатора нужно 5–10 игроков (можно с ботами)', 'e.dBadTarget': 'Этого игрока выбрать нельзя',
+    dpw_inv: 'Проверка партии', dpw_peek: 'Подсмотреть законы', dpw_spec: 'Внеочередные выборы', dpw_kill: 'Казнь',
+    dpwd_inv: 'Президент {name} проверяет партию одного игрока', dpwd_peek: 'Президент {name} смотрит 3 верхних закона колоды',
+    dpwd_spec: 'Президент {name} назначает следующего президента', dpwd_kill: 'Президент {name} выбирает, кого казнить',
+    dNomT: 'Раунд {n}', dNomS: 'Президент {name} выбирает канцлера. Обсуждайте!', dVoteT: 'Голосование', dVoteS: 'Президент {a} · Канцлер {b}',
+    dPresT: 'Президент изучает законы', dChanT: 'Канцлер принимает закон', dVetoT: 'Канцлер просит вето', dGov: 'Президент {a} · Канцлер {b}',
+    dNomMe: 'Ты Президент! Выбери канцлера — нажми на игрока', dNomBtn: 'Выдвинуть', dWaitPres: 'Президент {name} выбирает канцлера…',
+    dVoteMe: 'Голосуем за правительство: Президент {a}, Канцлер {b}', dVotedN: 'Проголосовали: {n} из {m}', dVotedWait: 'Ты проголосовал. Ждём остальных…',
+    dJa: 'Ja!', dNein: 'Nein',
+    dPresMe: 'Ты Президент: <b>сбрось один закон</b> — два других уйдут канцлеру', dWaitPres2: 'Президент {name} смотрит законы…',
+    dChanMe: 'Ты Канцлер: <b>выбери закон, который примешь</b>', dWaitChan: 'Канцлер {name} принимает закон…', dPassed: 'Ты передал канцлеру:',
+    dVetoBtn: 'Предложить вето', dVetoHint: 'Можно предложить вето: если президент согласится, оба закона отменятся', dVetoMe: 'Канцлер {name} хочет отменить оба закона. Согласен?',
+    dVetoYesBtn: 'Да, вето', dVetoNoBtn: 'Нет, принимай', dVetoWait: 'Президент {name} решает, согласиться ли на вето…',
+    dPeekMe: 'Три верхних закона колоды (следующий президент вытянет именно их):', dOk: 'Понятно',
+    dPowMe_inv: 'Выбери, чью партию проверить — нажми на игрока', dPowMe_spec: 'Выбери следующего президента', dPowMe_kill: 'Выбери, кого казнить. Если это Диктатор — либералы победят',
+    dPowBtn_inv: 'Проверить', dPowBtn_spec: 'Назначить', dPowBtn_kill: 'Казнить',
+    dDeadMsg: 'Тебя казнили 💀 Смотри игру. В голосовом говорить можно только с другими казнёнными.',
+    dCardLib: 'Либеральный', dCardFas: 'Фашистский', dTrack: 'Провалы', dTrackHint: 'Три проваленных голосования подряд — принимается случайный закон', dDeck: 'колода', dDisc: 'сброс', dVetoMark: 'вето',
+    tagPres: 'Президент', tagChan: 'Канцлер', tagNom: 'Кандидат', tagLimitT: 'Был в прошлом правительстве — нельзя выбрать канцлером', tagInvT: 'Партию этого игрока уже проверяли',
+    knowLib: '🔍 либерал', knowFas: '🔍 фашист', stVoted: 'Голос', dExecuted: 'Казнён',
+    vLibWin: 'Либералы победили!', vFasWin: 'Фашисты победили!',
+    dHow_laws_lib: 'Принято 5 либеральных законов', dHow_laws_fas: 'Принято 6 фашистских законов', dHow_dict: 'Диктатор избран канцлером',
+    dHow_kill: 'Диктатор казнён', dHow_left: 'Все остальные покинули игру',
+    iRoundD: 'Раунд', iLaws: 'Законы', sDictTime: 'Время на решение, сек (0 — без лимита)', sDictTalk: 'Время на обсуждение, сек',
+    dHint: 'Нужно 5–10 игроков (боты тоже считаются). Обсуждение идёт, пока президент выбирает канцлера.',
+    st_asLib: 'Был либералом', st_asFas: 'Был фашистом', st_asDict: 'Был Диктатором', st_libWins: 'Побед за либералов', st_fasWins: 'Побед за фашистов',
+    st_presT: 'Раз президентом', st_chanT: 'Раз канцлером', st_libLaws: 'Принял синих законов', st_fasLaws: 'Принял красных законов',
+    st_invs: 'Проверок партии', st_dKills: 'Казнил', st_dKilled: 'Был казнён', st_dictElected: 'Избран Диктатором-канцлером',
+    dictRulesTitle: '🏛️ Правила: Тайный диктатор', dictRulesSub: 'Либералы против фашистов и тайного Диктатора',
+    dictRules: [
+      '<b>Роли</b> раздаются тайно: 🕊️ <b>либералы</b> (большинство), 🐍 <b>фашисты</b> и 💀 <b>Диктатор</b>. Фашисты знают друг друга и Диктатора. Диктатор знает своих, только если игроков 5–6.',
+      '<b>Колода</b>: 6 синих (либеральных) и 11 красных (фашистских) законов — красных почти вдвое больше, поэтому даже честным иногда приходится принимать красные.',
+      '<b>1. Выдвижение.</b> Президент (по кругу) выбирает канцлера. Нельзя выбрать прошлого канцлера, а если живых больше 5 — и прошлого президента. Пока он думает — обсуждайте!',
+      '<b>2. Голосование.</b> Все живые одновременно голосуют <b>Ja!</b> или <b>Nein</b>. Нужно больше половины «за». Три провала подряд — принимается верхний закон колоды без всяких сил.',
+      '<b>3. Законы.</b> Президент тянет 3 закона и тайно сбрасывает один, канцлер из двух оставшихся принимает один. Никто не видит, что было на руках — врать можно!',
+      '<b>Силы президента</b> за красные законы (иконки на красной полосе): 🔍 проверить партию игрока, 👁️ подсмотреть 3 верхних закона, 🎯 назначить следующего президента, 🔫 казнить игрока.',
+      '<b>Вето</b> — после 5-го красного закона: канцлер может предложить отменить оба закона, если президент согласится. Это считается проваленным голосованием.',
+      '🕊️ <b>Либералы побеждают</b>, если приняли 5 синих законов или казнили Диктатора.',
+      '🐍 <b>Фашисты побеждают</b>, если приняли 6 красных законов или после 3-го красного закона канцлером выбрали Диктатора.',
+      'Казнённые выбывают и молчат: в голосовом чате они слышат только друг друга.',
+    ],
     gBunk: 'Бункер', gBunkD: 'Докажи, что именно ты достоин места в бункере',
     sBunkTime: 'Время на раскрытие и голосование, сек (0 — без лимита)', bHint: 'Мест в бункере — половина игроков. Нужно от 4 до 16 игроков.',
     bk_prof: 'Профессия', bk_bio: 'Биология', bk_health: 'Здоровье', bk_hobby: 'Хобби', bk_phobia: 'Фобия', bk_trait: 'Характер', bk_bag: 'Багаж', bk_fact: 'Факт',
@@ -3763,6 +4201,63 @@ const I18N = {
     vcJoin: 'Voice', vcJoinT: 'Join voice chat', vcMute: 'Mute microphone', vcUnmute: 'Unmute microphone', vcLeave: 'Leave voice chat',
     vcNight: "Night — only those allowed can hear you right now", vcNoMic: 'No microphone access — allow it in your browser settings', vcNoSupport: "The browser doesn't allow microphone access (the site must use https)",
     vcInTag: 'in voice chat', vcMutedTag: 'microphone muted',
+    gDict: 'Secret Dictator', gDictD: 'Pass laws and unmask the secret dictator',
+    role_lib: 'Liberal', role_fas: 'Fascist', role_dict: 'Dictator',
+    rd_lib: 'Pass 5 liberal laws or execute the Dictator. You know nobody — trust wisely.',
+    rd_fas: 'Pass 6 fascist laws or get the Dictator elected chancellor after the 3rd red law. You know your team.',
+    rd_dict: 'Pretend to be an honest liberal. If you’re elected chancellor after the 3rd red law, the fascists win.',
+    dDictAlone: 'You don’t know your fascists — but they know you',
+    'l.startedDict': 'Game started: Secret Dictator', 'l.dRoles': 'Roles dealt: {n} players, {w} fascists and a secret Dictator',
+    'l.dRound': '🎩 Round {n}. President: {name}', 'l.dNom': '{a} nominates {name} as chancellor',
+    'l.dElected': '✅ Government elected ({ja} yes, {nein} no): {a} and {name}', 'l.dRejected': '❌ Government {a} and {name} rejected ({ja} yes, {nein} no)',
+    'l.dChaos': '🌀 Three failed votes in a row — the people revolt, the top law is enacted', 'l.dShuffle': '🔀 The law deck is reshuffled',
+    'l.dLawLib': '🕊️ Liberal law passed: “{law}”', 'l.dLawFas': '🦅 Fascist law passed: “{law}”',
+    'l.dPower': '⚡ {name} gains a power: {pw}', 'l.dPeekDone': '👁️ {name} peeked at the top laws',
+    'l.dInv': '🔍 {a} investigated {name}’s party', 'l.dSpec': '🎯 {a} chose {name} as the next president', 'l.dKill': '🔫 {a} executed {name}',
+    'l.dVetoAsk': '✋ Chancellor {name} proposes a veto', 'l.dVetoYes': '✋ {name} agreed: both laws discarded', 'l.dVetoNo': '🚫 {name} refused the veto — the chancellor must pass a law',
+    'l.dWinLib': '🕊️ Liberals win: 5 liberal laws passed!', 'l.dWinFas': '🦅 Fascists win: 6 fascist laws passed!',
+    'l.dWinDict': '💀 The Dictator became chancellor — fascists win!', 'l.dWinKill': '🔫 The Dictator was executed — liberals win!',
+    'e.need5': 'Secret Dictator needs 5–10 players (bots count)', 'e.dBadTarget': 'You can’t pick that player',
+    dpw_inv: 'Investigate loyalty', dpw_peek: 'Policy peek', dpw_spec: 'Special election', dpw_kill: 'Execution',
+    dpwd_inv: 'President {name} investigates a player’s party', dpwd_peek: 'President {name} looks at the top 3 laws',
+    dpwd_spec: 'President {name} picks the next president', dpwd_kill: 'President {name} chooses who to execute',
+    dNomT: 'Round {n}', dNomS: 'President {name} is choosing a chancellor. Discuss!', dVoteT: 'Vote', dVoteS: 'President {a} · Chancellor {b}',
+    dPresT: 'The president studies the laws', dChanT: 'The chancellor passes a law', dVetoT: 'The chancellor asks for a veto', dGov: 'President {a} · Chancellor {b}',
+    dNomMe: 'You’re the President! Pick a chancellor — tap a player', dNomBtn: 'Nominate', dWaitPres: 'President {name} is choosing a chancellor…',
+    dVoteMe: 'Vote on the government: President {a}, Chancellor {b}', dVotedN: 'Voted: {n} of {m}', dVotedWait: 'You voted. Waiting for the others…',
+    dJa: 'Ja!', dNein: 'Nein',
+    dPresMe: 'You’re the President: <b>discard one law</b> — the other two go to the chancellor', dWaitPres2: 'President {name} is looking at the laws…',
+    dChanMe: 'You’re the Chancellor: <b>pick the law you’ll pass</b>', dWaitChan: 'Chancellor {name} is passing a law…', dPassed: 'You gave the chancellor:',
+    dVetoBtn: 'Propose veto', dVetoHint: 'You may propose a veto: if the president agrees, both laws are discarded', dVetoMe: 'Chancellor {name} wants to discard both laws. Agree?',
+    dVetoYesBtn: 'Yes, veto', dVetoNoBtn: 'No, pass one', dVetoWait: 'President {name} is deciding on the veto…',
+    dPeekMe: 'The top 3 laws of the deck (the next president will draw these):', dOk: 'Got it',
+    dPowMe_inv: 'Pick whose party to investigate — tap a player', dPowMe_spec: 'Pick the next president', dPowMe_kill: 'Pick who to execute. If it’s the Dictator, liberals win',
+    dPowBtn_inv: 'Investigate', dPowBtn_spec: 'Appoint', dPowBtn_kill: 'Execute',
+    dDeadMsg: 'You were executed 💀 Watch the game. In voice chat you can only talk to other executed players.',
+    dCardLib: 'Liberal', dCardFas: 'Fascist', dTrack: 'Failed votes', dTrackHint: 'Three failed votes in a row — a random law is enacted', dDeck: 'deck', dDisc: 'discard', dVetoMark: 'veto',
+    tagPres: 'President', tagChan: 'Chancellor', tagNom: 'Nominee', tagLimitT: 'In the last government — can’t be chancellor', tagInvT: 'This player’s party has been investigated',
+    knowLib: '🔍 liberal', knowFas: '🔍 fascist', stVoted: 'Voted', dExecuted: 'Executed',
+    vLibWin: 'Liberals win!', vFasWin: 'Fascists win!',
+    dHow_laws_lib: '5 liberal laws passed', dHow_laws_fas: '6 fascist laws passed', dHow_dict: 'The Dictator was elected chancellor',
+    dHow_kill: 'The Dictator was executed', dHow_left: 'Everyone else left the game',
+    iRoundD: 'Round', iLaws: 'Laws', sDictTime: 'Decision time, sec (0 = no limit)', sDictTalk: 'Discussion time, sec',
+    dHint: 'Needs 5–10 players (bots count). Discussion happens while the president picks a chancellor.',
+    st_asLib: 'Games as liberal', st_asFas: 'Games as fascist', st_asDict: 'Games as Dictator', st_libWins: 'Wins as liberal', st_fasWins: 'Wins as fascist',
+    st_presT: 'Times president', st_chanT: 'Times chancellor', st_libLaws: 'Blue laws passed', st_fasLaws: 'Red laws passed',
+    st_invs: 'Investigations', st_dKills: 'Executions ordered', st_dKilled: 'Got executed', st_dictElected: 'Elected as Dictator-chancellor',
+    dictRulesTitle: '🏛️ Rules: Secret Dictator', dictRulesSub: 'Liberals versus fascists and a secret Dictator',
+    dictRules: [
+      '<b>Roles</b> are secret: 🕊️ <b>liberals</b> (the majority), 🐍 <b>fascists</b> and 💀 the <b>Dictator</b>. Fascists know each other and the Dictator. The Dictator knows them only with 5–6 players.',
+      '<b>Deck</b>: 6 blue (liberal) and 11 red (fascist) laws — almost twice as many red, so even honest players sometimes have to pass red ones.',
+      '<b>1. Nomination.</b> The President (in turn) picks a chancellor. You can’t pick the last chancellor, or — with more than 5 alive — the last president. Discuss while they think!',
+      '<b>2. Vote.</b> Everyone alive votes <b>Ja!</b> or <b>Nein</b> at once. More than half must say yes. Three failures in a row — the top law of the deck is enacted with no power.',
+      '<b>3. Laws.</b> The President draws 3 laws and secretly discards one; the chancellor passes one of the two left. Nobody sees the cards — lying is allowed!',
+      '<b>Presidential powers</b> for red laws (icons on the red track): 🔍 investigate a party, 👁️ peek at the top 3 laws, 🎯 pick the next president, 🔫 execute a player.',
+      '<b>Veto</b> — after the 5th red law: the chancellor may propose discarding both laws if the president agrees. This counts as a failed vote.',
+      '🕊️ <b>Liberals win</b> with 5 blue laws or by executing the Dictator.',
+      '🐍 <b>Fascists win</b> with 6 red laws or by electing the Dictator as chancellor after the 3rd red law.',
+      'Executed players are out and silent: in voice chat they only hear each other.',
+    ],
     gBunk: 'Bunker', gBunkD: 'Prove that you deserve a place in the bunker',
     sBunkTime: 'Reveal and voting time, sec (0 — no limit)', bHint: 'The bunker fits half of the players. 4 to 16 players.',
     bk_prof: 'Profession', bk_bio: 'Biology', bk_health: 'Health', bk_hobby: 'Hobby', bk_phobia: 'Phobia', bk_trait: 'Personality', bk_bag: 'Luggage', bk_fact: 'Fact',
@@ -3992,6 +4487,63 @@ const I18N = {
     vcJoin: 'Spraak', vcJoinT: 'Spraakchat in', vcMute: 'Microfoon uit', vcUnmute: 'Microfoon aan', vcLeave: 'Spraakchat verlaten',
     vcNight: 'Nacht — alleen wie het mag, hoort je nu', vcNoMic: 'Geen toegang tot de microfoon — sta het toe in je browserinstellingen', vcNoSupport: 'De browser geeft geen toegang tot de microfoon (de site moet https gebruiken)',
     vcInTag: 'in spraakchat', vcMutedTag: 'microfoon uit',
+    gDict: 'Geheime Dictator', gDictD: 'Neem wetten aan en ontmasker de geheime dictator',
+    role_lib: 'Liberaal', role_fas: 'Fascist', role_dict: 'Dictator',
+    rd_lib: 'Neem 5 liberale wetten aan of executeer de Dictator. Je kent niemand — vertrouw met verstand.',
+    rd_fas: 'Neem 6 fascistische wetten aan of laat de Dictator na de 3e rode wet tot kanselier kiezen. Je kent je team.',
+    rd_dict: 'Doe alsof je een eerlijke liberaal bent. Word je na de 3e rode wet kanselier, dan winnen de fascisten.',
+    dDictAlone: 'Je kent je fascisten niet — maar zij kennen jou',
+    'l.startedDict': 'Spel gestart: Geheime Dictator', 'l.dRoles': 'Rollen verdeeld: {n} spelers, {w} fascisten en een geheime Dictator',
+    'l.dRound': '🎩 Ronde {n}. President: {name}', 'l.dNom': '{a} draagt {name} voor als kanselier',
+    'l.dElected': '✅ Regering gekozen ({ja} voor, {nein} tegen): {a} en {name}', 'l.dRejected': '❌ Regering {a} en {name} weggestemd ({ja} voor, {nein} tegen)',
+    'l.dChaos': '🌀 Drie keer op rij mislukt — het volk komt in opstand, de bovenste wet wordt aangenomen', 'l.dShuffle': '🔀 De stapel wetten is geschud',
+    'l.dLawLib': '🕊️ Liberale wet aangenomen: “{law}”', 'l.dLawFas': '🦅 Fascistische wet aangenomen: “{law}”',
+    'l.dPower': '⚡ {name} krijgt een macht: {pw}', 'l.dPeekDone': '👁️ {name} heeft de bovenste wetten bekeken',
+    'l.dInv': '🔍 {a} onderzocht de partij van {name}', 'l.dSpec': '🎯 {a} koos {name} als volgende president', 'l.dKill': '🔫 {a} executeerde {name}',
+    'l.dVetoAsk': '✋ Kanselier {name} stelt een veto voor', 'l.dVetoYes': '✋ {name} stemde in: beide wetten weg', 'l.dVetoNo': '🚫 {name} weigerde het veto — de kanselier moet een wet aannemen',
+    'l.dWinLib': '🕊️ Liberalen winnen: 5 liberale wetten aangenomen!', 'l.dWinFas': '🦅 Fascisten winnen: 6 fascistische wetten aangenomen!',
+    'l.dWinDict': '💀 De Dictator werd kanselier — fascisten winnen!', 'l.dWinKill': '🔫 De Dictator is geëxecuteerd — liberalen winnen!',
+    'e.need5': 'Geheime Dictator heeft 5–10 spelers nodig (bots tellen mee)', 'e.dBadTarget': 'Deze speler kun je niet kiezen',
+    dpw_inv: 'Partij onderzoeken', dpw_peek: 'Wetten bekijken', dpw_spec: 'Speciale verkiezing', dpw_kill: 'Executie',
+    dpwd_inv: 'President {name} onderzoekt de partij van een speler', dpwd_peek: 'President {name} bekijkt de bovenste 3 wetten',
+    dpwd_spec: 'President {name} kiest de volgende president', dpwd_kill: 'President {name} kiest wie wordt geëxecuteerd',
+    dNomT: 'Ronde {n}', dNomS: 'President {name} kiest een kanselier. Overleg!', dVoteT: 'Stemming', dVoteS: 'President {a} · Kanselier {b}',
+    dPresT: 'De president bekijkt de wetten', dChanT: 'De kanselier neemt een wet aan', dVetoT: 'De kanselier vraagt een veto', dGov: 'President {a} · Kanselier {b}',
+    dNomMe: 'Jij bent President! Kies een kanselier — tik op een speler', dNomBtn: 'Voordragen', dWaitPres: 'President {name} kiest een kanselier…',
+    dVoteMe: 'Stem over de regering: President {a}, Kanselier {b}', dVotedN: 'Gestemd: {n} van {m}', dVotedWait: 'Je hebt gestemd. Wachten op de rest…',
+    dJa: 'Ja!', dNein: 'Nein',
+    dPresMe: 'Jij bent President: <b>gooi één wet weg</b> — de andere twee gaan naar de kanselier', dWaitPres2: 'President {name} bekijkt de wetten…',
+    dChanMe: 'Jij bent Kanselier: <b>kies de wet die je aanneemt</b>', dWaitChan: 'Kanselier {name} neemt een wet aan…', dPassed: 'Je gaf de kanselier:',
+    dVetoBtn: 'Veto voorstellen', dVetoHint: 'Je kunt een veto voorstellen: stemt de president in, dan vervallen beide wetten', dVetoMe: 'Kanselier {name} wil beide wetten schrappen. Akkoord?',
+    dVetoYesBtn: 'Ja, veto', dVetoNoBtn: 'Nee, neem er één aan', dVetoWait: 'President {name} beslist over het veto…',
+    dPeekMe: 'De bovenste 3 wetten van de stapel (de volgende president trekt precies deze):', dOk: 'Begrepen',
+    dPowMe_inv: 'Kies wiens partij je onderzoekt — tik op een speler', dPowMe_spec: 'Kies de volgende president', dPowMe_kill: 'Kies wie je executeert. Is het de Dictator, dan winnen de liberalen',
+    dPowBtn_inv: 'Onderzoeken', dPowBtn_spec: 'Benoemen', dPowBtn_kill: 'Executeren',
+    dDeadMsg: 'Je bent geëxecuteerd 💀 Kijk mee. In de spraakchat praat je alleen met andere geëxecuteerden.',
+    dCardLib: 'Liberaal', dCardFas: 'Fascistisch', dTrack: 'Mislukt', dTrackHint: 'Drie mislukte stemmingen op rij — er wordt een willekeurige wet aangenomen', dDeck: 'stapel', dDisc: 'aflegstapel', dVetoMark: 'veto',
+    tagPres: 'President', tagChan: 'Kanselier', tagNom: 'Kandidaat', tagLimitT: 'Zat in de vorige regering — kan geen kanselier worden', tagInvT: 'De partij van deze speler is al onderzocht',
+    knowLib: '🔍 liberaal', knowFas: '🔍 fascist', stVoted: 'Gestemd', dExecuted: 'Geëxecuteerd',
+    vLibWin: 'Liberalen winnen!', vFasWin: 'Fascisten winnen!',
+    dHow_laws_lib: '5 liberale wetten aangenomen', dHow_laws_fas: '6 fascistische wetten aangenomen', dHow_dict: 'De Dictator werd tot kanselier gekozen',
+    dHow_kill: 'De Dictator is geëxecuteerd', dHow_left: 'Alle anderen hebben het spel verlaten',
+    iRoundD: 'Ronde', iLaws: 'Wetten', sDictTime: 'Beslistijd, sec (0 = geen limiet)', sDictTalk: 'Overlegtijd, sec',
+    dHint: '5–10 spelers nodig (bots tellen mee). Er wordt overlegd terwijl de president een kanselier kiest.',
+    st_asLib: 'Als liberaal', st_asFas: 'Als fascist', st_asDict: 'Als Dictator', st_libWins: 'Winst als liberaal', st_fasWins: 'Winst als fascist',
+    st_presT: 'Keer president', st_chanT: 'Keer kanselier', st_libLaws: 'Blauwe wetten aangenomen', st_fasLaws: 'Rode wetten aangenomen',
+    st_invs: 'Onderzoeken', st_dKills: 'Executies bevolen', st_dKilled: 'Geëxecuteerd', st_dictElected: 'Gekozen als Dictator-kanselier',
+    dictRulesTitle: '🏛️ Regels: Geheime Dictator', dictRulesSub: 'Liberalen tegen fascisten en een geheime Dictator',
+    dictRules: [
+      '<b>Rollen</b> zijn geheim: 🕊️ <b>liberalen</b> (de meerderheid), 🐍 <b>fascisten</b> en 💀 de <b>Dictator</b>. Fascisten kennen elkaar en de Dictator. De Dictator kent hen alleen bij 5–6 spelers.',
+      '<b>Stapel</b>: 6 blauwe (liberale) en 11 rode (fascistische) wetten — bijna twee keer zoveel rood, dus ook eerlijke spelers moeten soms rood aannemen.',
+      '<b>1. Voordracht.</b> De President (om de beurt) kiest een kanselier. Niet de vorige kanselier, en bij meer dan 5 levenden ook niet de vorige president. Overleg terwijl hij nadenkt!',
+      '<b>2. Stemming.</b> Alle levenden stemmen tegelijk <b>Ja!</b> of <b>Nein</b>. Meer dan de helft moet voor zijn. Drie keer op rij mislukt — de bovenste wet wordt zonder macht aangenomen.',
+      '<b>3. Wetten.</b> De President trekt 3 wetten en gooit er stiekem één weg; de kanselier neemt één van de twee overgebleven aan. Niemand ziet de kaarten — liegen mag!',
+      '<b>Machten van de president</b> bij rode wetten (iconen op de rode baan): 🔍 partij onderzoeken, 👁️ bovenste 3 wetten bekijken, 🎯 volgende president kiezen, 🔫 een speler executeren.',
+      '<b>Veto</b> — na de 5e rode wet: de kanselier kan voorstellen beide wetten te schrappen als de president akkoord gaat. Dit telt als mislukte stemming.',
+      '🕊️ <b>Liberalen winnen</b> met 5 blauwe wetten of door de Dictator te executeren.',
+      '🐍 <b>Fascisten winnen</b> met 6 rode wetten of door de Dictator na de 3e rode wet tot kanselier te kiezen.',
+      'Geëxecuteerden liggen eruit en zwijgen: in de spraakchat horen ze alleen elkaar.',
+    ],
     gBunk: 'Bunker', gBunkD: 'Bewijs dat jij een plek in de bunker verdient',
     sBunkTime: 'Tijd om te onthullen en te stemmen, sec (0 — geen limiet)', bHint: 'De bunker heeft plek voor de helft van de spelers. 4 tot 16 spelers.',
     bk_prof: 'Beroep', bk_bio: 'Biologie', bk_health: 'Gezondheid', bk_hobby: 'Hobby', bk_phobia: 'Fobie', bk_trait: 'Karakter', bk_bag: 'Bagage', bk_fact: 'Feit',
@@ -4089,6 +4641,8 @@ function t(key, p) {
     if (k === 'act') return t('ba_' + v);
     if (k === 'tag') return t('bkTag_' + v);
     if (['ill', 'trait', 'ph', 'fact', 'feat'].includes(k) && typeof v === 'number') { const L = { ill: 'health', ph: 'phobia', trait: 'trait', fact: 'fact', feat: 'feat' }[k]; return (BK[L][v] || {})[LANG] || ''; }
+    if (k === 'law' && v && v.c) return dictLawName(v);
+    if (k === 'pw') return t('dpw_' + v);
     if (k === 'role') return (typeof ROLE_ICON !== 'undefined' && ROLE_ICON[v] ? ROLE_ICON[v] + ' ' : '') + t('role_' + v);
     if (typeof v === 'number') return Math.round(v).toLocaleString('en-US');
     return String(v);
@@ -4171,14 +4725,14 @@ function currentHandName(cards) {
 // Действие игрока: плашка над местом и строка в логе
 const ACT_KEYS = { fold: 'Fold', check: 'Check', call: 'Call', callAllin: 'CallAllin', bet: 'Bet', raise: 'Raise', allin: 'Allin', sb: 'Sb', bb: 'Bb',
   hit: 'Hit', stand: 'Stand', bust: 'Bust', bj: 'Bj', ante: 'Ante', pass: 'Pass', discard: 'Discard' };
-const GAMES = ['holdem', 'omaha', 'pine', 'bj', 'pres', 'wolf', 'bunk'];
-const GAME_KEY = { holdem: 'gHoldem', omaha: 'gOmaha', pine: 'gPine', bj: 'gBj', pres: 'gPres', wolf: 'gWolf', bunk: 'gBunk' };
-const GAME_ICON = { holdem: '♠', omaha: '♦', pine: '🍍', bj: '♣', pres: '👑', wolf: '🐺', bunk: '☢️' };
+const GAMES = ['holdem', 'omaha', 'pine', 'bj', 'pres', 'wolf', 'bunk', 'dict'];
+const GAME_KEY = { holdem: 'gHoldem', omaha: 'gOmaha', pine: 'gPine', bj: 'gBj', pres: 'gPres', wolf: 'gWolf', bunk: 'gBunk', dict: 'gDict' };
+const GAME_ICON = { holdem: '♠', omaha: '♦', pine: '🍍', bj: '♣', pres: '👑', wolf: '🐺', bunk: '☢️', dict: '🏛️' };
 const BK_ICON = { prof: '💼', bio: '🧬', health: '❤️', hobby: '🎯', phobia: '😱', trait: '🎭', bag: '🎒', fact: '📌' };
-const FELT_LOGO = { holdem: "♠ HOLD'EM", omaha: '♦ OMAHA', pine: '♥ CRAZY PINEAPPLE', bj: '♣ BLACKJACK', pres: '♚ KING', wolf: '☾ WEERWOLF' };
-const ROLE_ICON = { wolf: '🐺', vill: '🧑‍🌾', seer: '👁️', witch: '🧪', hunter: '🏹' };
+const FELT_LOGO = { holdem: "♠ HOLD'EM", omaha: '♦ OMAHA', pine: '♥ CRAZY PINEAPPLE', bj: '♣ BLACKJACK', pres: '♚ KING', wolf: '☾ WEERWOLF', dict: '🏛 PARLIAMENT' };
+const ROLE_ICON = { wolf: '🐺', vill: '🧑‍🌾', seer: '👁️', witch: '🧪', hunter: '🏹', lib: '🕊️', fas: '🐍', dict: '💀' };
 const TITLE_ICON = { pres: '👑', vp: '⚜️', cit: '🏠', vs: '🌾', scum: '🥣' };
-const isRulesGame = g => g === 'bj' || g === 'pres' || g === 'wolf' || g === 'bunk';
+const isRulesGame = g => g === 'bj' || g === 'pres' || g === 'wolf' || g === 'bunk' || g === 'dict';
 // Подсказка «У тебя: …» для своей руки в любой из игр
 function myHandText(v, me) {
   if (!me || !me.cards || !me.cards.length || !me.inHand || me.folded) return '';
@@ -4337,6 +4891,25 @@ function scheduleBots() {
     }, slow + i * 350 + Math.random() * 1400));
     return;
   }
+  if (DICT_PHASES.includes(table.phase) && table.dc) {
+    const bots = table.players.filter(p => p.isBot && table.pending.has(p.name));
+    const mk = ['dict', table.phase, table.dc.step, bots.map(b => b.name).join(',')].join('|');
+    if (!bots.length || mk === botMultiKey) return;
+    botMultiKey = mk;
+    const step = table.dc.step, slow = table.phase === 'dnom' ? 2600 : table.phase === 'dvote' ? 1400 : 1900;
+    bots.forEach((b, i) => setTimeout(() => {
+      if (!table.dc || table.dc.step !== step || !table.pending.has(b.name)) return;
+      switch (table.phase) {
+        case 'dnom': table.act(b.id, 'dnom', botDictNominate(table, b)); break;
+        case 'dvote': table.act(b.id, 'dvote', botDictVote(table, b)); break;
+        case 'dpres': table.act(b.id, 'ddisc', botDictDiscard(table, b)); break;
+        case 'dchan': if (table.dc.fas >= 5 && !table.dc.vetoDenied && botDictWantVeto(table, b)) table.act(b.id, 'dveto'); else table.act(b.id, 'denact', botDictEnact(table, b)); break;
+        case 'dveto': table.act(b.id, 'dvetoans', botDictVetoAns(table, b)); break;
+        case 'dpower': table.act(b.id, 'dpow', botDictPower(table, b)); break;
+      }
+    }, slow + i * 380 + Math.random() * 1200));
+    return;
+  }
   if (WOLF_PHASES.includes(table.phase)) {
     const bots = table.players.filter(p => p.isBot && table.pending.has(p.name));
     const mk = [table.phase, table.wday, bots.map(b => b.name).join(','), JSON.stringify(table.wvotes)].join('|');
@@ -4493,6 +5066,11 @@ function voiceAllowed(v, to) {
     if (!me || !me.alive) return !(them && them.alive);
     return true;
   }
+  if (v && v.settings.game === 'dict' && v.dict && DICT_PHASES.includes(v.phase)) {
+    const me = v.dict.players[myId], them = v.dict.players[to.id];
+    if (!me || !me.inGame || !me.alive) return !(them && them.inGame && them.alive);   // казнённые и зрители — только между собой
+    return true;
+  }
   if (!v || v.settings.game !== 'wolf' || !v.wolf || !WOLF_PHASES.includes(v.phase)) return true;
   const W = v.wolf, me = W.players[myId] || {}, them = W.players[to.id] || {};
   if (!me.role) return !them.alive;                       // зритель — только с мёртвыми и зрителями
@@ -4526,7 +5104,7 @@ function voiceApply(v) {
     if (!ok) restricted = true;
     ent.out.getAudioTracks().forEach(tr => { tr.enabled = ok && !VOICE.muted; });
   }
-  if (((v.settings.game === 'wolf' && v.wolf && WOLF_PHASES.includes(v.phase)) || (v.settings.game === 'bunk' && v.bunk && BK_PHASES.includes(v.phase))) && !v.players.some(p => p.id !== myId && voiceAllowed(v, p))) restricted = true;
+  if (((v.settings.game === 'wolf' && v.wolf && WOLF_PHASES.includes(v.phase)) || (v.settings.game === 'bunk' && v.bunk && BK_PHASES.includes(v.phase)) || (v.settings.game === 'dict' && v.dict && DICT_PHASES.includes(v.phase))) && !v.players.some(p => p.id !== myId && voiceAllowed(v, p))) restricted = true;
   if (restricted !== VOICE.restricted) { VOICE.restricted = restricted; updateVoiceUI(); }
 }
 async function voiceJoin() {
@@ -4767,7 +5345,7 @@ function lossTrack(v) {
 }
 function lossMark(v, now) {
   if (!myUid() || !v || !v.gameId) return;
-  const g = v.settings.game, team = g === 'wolf' || g === 'bunk';
+  const g = v.settings.game, team = g === 'wolf' || g === 'bunk' || g === 'dict';
   const rec = { key: v.gameId, cat: rcat(g), game: g, n: v.players.length, team, at: now ? 0 : Date.now(), uid: myUid() };
   lsSet(lossKey(), JSON.stringify(rec));
 }
@@ -4824,6 +5402,9 @@ function renderLobby(v) {
         ${s.game === 'bunk' ? `<div class="field"><label>${t('sBunkTime')}</label><input type="number" id="sTime" min="0" max="300"></div>
         <div class="field"><label>${t('sTalk')}</label><input type="number" id="sTalk" min="0" max="900"></div>
         <div class="field" style="grid-column:1/-1"><small class="muted">${t('bHint')}</small></div>` :
+        s.game === 'dict' ? `<div class="field"><label>${t('sDictTime')}</label><input type="number" id="sTime" min="0" max="300"></div>
+        <div class="field"><label>${t('sDictTalk')}</label><input type="number" id="sTalk" min="0" max="900"></div>
+        <div class="field" style="grid-column:1/-1"><small class="muted">${t('dHint')}</small></div>` :
         s.game === 'wolf' ? `<div class="field"><label>${t('sWolfTime')}</label><input type="number" id="sTime" min="0" max="300"></div>
         <div class="field"><label>${t('sTalk')}</label><input type="number" id="sTalk" min="0" max="900"></div>
         <div class="field" style="grid-column:1/-1"><label>${t('sRoles')}</label><div class="wroles">${['seer', 'witch', 'hunter'].map(r => `<label class="check"><input type="checkbox" data-wrole="${r}"> ${ROLE_ICON[r]} ${t('role_' + r)}</label>`).join('')}</div>
@@ -4850,13 +5431,14 @@ function renderLobby(v) {
     if ($('#sSb')) { $('#sSb').value = s.sb; $('#sBb').value = s.bb; }
     if ($('#sAnte')) $('#sAnte').value = s.ante;
     $('#startBtn').classList.remove('hidden');
-    $('#startBtn').disabled = v.players.length < (s.game === 'wolf' || s.game === 'bunk' ? 4 : 2);
+    $('#startBtn').disabled = v.players.length < (s.game === 'dict' ? 5 : s.game === 'wolf' || s.game === 'bunk' ? 4 : 2);
     $('#lobbyStatus').textContent = v.players.length < 2 ? t('waitFriend') : '';
   } else {
     box.dataset.built = '';
     box.innerHTML = `<div style="grid-column:1/-1;font-size:14px;line-height:1.7">
       <div class="gamechip">${GAME_ICON[s.game]} <b>${t(GAME_KEY[s.game])}</b> — ${t(GAME_KEY[s.game] + 'D')}</div>
       ${s.game === 'bunk' ? `${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b> · ${t('sTalk').split(',')[0]}: <b>${s.talkTime ? s.talkTime + ' ' + t('sec') : t('noLimit')}</b><br><small class="muted">${t('bHint')}</small></div>` :
+      s.game === 'dict' ? `${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b> · ${t('sDictTalk').split(',')[0]}: <b>${s.talkTime ? s.talkTime + ' ' + t('sec') : t('noLimit')}</b><br><small class="muted">${t('dHint')}</small></div>` :
       s.game === 'wolf' ? `${t('sRoles')}: <b>${['seer', 'witch', 'hunter'].filter(r => !s.wroles || s.wroles[r] !== false).map(r => ROLE_ICON[r] + ' ' + t('role_' + r)).join(', ') || '—'}</b><br>
         ${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b> · ${t('sTalk').split(',')[0]}: <b>${s.talkTime ? s.talkTime + ' ' + t('sec') : t('noLimit')}</b></div>` :
       s.game === 'pres' ? `${t('iRounds')}: <b>${s.rounds}</b> · ${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b></div>` : `
@@ -4893,6 +5475,12 @@ function renderInfo(v, me) {
     const B = v.bunk || {}, alive = B.players ? Object.values(B.players).filter(x => x.alive).length : 0;
     $('#infop').innerHTML = `<div>${t('iRoundB')}</div><div><b>${B.round || '—'}</b></div><div>${t('iInBunk')}</div><div><b>${alive}</b></div>
       <div>${t('iSeats')}</div><div><b>${B.cap || '—'}</b></div><div>${t('bCatT')}</div><div><b>${B.cat != null ? BK.cat[B.cat].icon : '—'}</b></div>`;
+    return;
+  }
+  if (v.settings.game === 'dict') {
+    const D = v.dict || {}, mine = me && D.players && D.players[me.id];
+    $('#infop').innerHTML = `<div>${t('iRoundD')}</div><div><b>${D.round || '—'}</b></div><div>${t('iLaws')}</div><div><b>🕊️ ${D.lib || 0} · 🦅 ${D.fas || 0}</b></div>
+      <div>${t('iAlive')}</div><div><b>${D.players ? Object.values(D.players).filter(x => x.alive).length : '—'}</b></div><div>${t('iRole')}</div><div><b>${mine && mine.role ? ROLE_ICON[mine.role] + ' ' + t('role_' + mine.role) : '—'}</b></div>`;
     return;
   }
   if (v.settings.game === 'wolf') {
@@ -5222,6 +5810,261 @@ function wolfDo(a) {
   wSel = ''; actionsKey = '';
 }
 
+/* ---- Тайный диктатор: стол ---- */
+// названия законов — только для атмосферы, на игру влияет лишь цвет
+const DICT_LAWS = {
+  lib: [
+    { ru: 'Пицца по средам за счёт государства', en: 'State-funded pizza Wednesdays', nl: 'Pizza-woensdag op staatskosten' },
+    { ru: 'Право на сиесту с 14:00 до 16:00', en: 'Right to a siesta from 2 to 4 pm', nl: 'Recht op siësta van 14 tot 16 uur' },
+    { ru: 'Котик в каждом министерстве', en: 'A cat in every ministry', nl: 'Een kat in elk ministerie' },
+    { ru: 'Отмена понедельников', en: 'Mondays abolished', nl: 'Maandagen afgeschaft' },
+    { ru: 'Свобода говорить «я же говорил»', en: 'Freedom to say “I told you so”', nl: 'Vrijheid om “ik zei het toch” te zeggen' },
+    { ru: 'Бесплатный Wi-Fi даже в тюрьме', en: 'Free Wi-Fi, even in prison', nl: 'Gratis wifi, zelfs in de gevangenis' },
+    { ru: 'Бесплатные велосипеды для всех', en: 'Free bicycles for everyone', nl: 'Gratis fietsen voor iedereen' },
+    { ru: 'Выходной в день рождения', en: 'A day off on your birthday', nl: 'Vrij op je verjaardag' },
+    { ru: 'Отмена очередей в поликлиниках', en: 'No more queues at the clinic', nl: 'Geen wachtrijen meer bij de huisarts' },
+    { ru: 'Дебаты парламента в прямом эфире', en: 'Parliament debates broadcast live', nl: 'Kamerdebatten live op tv' },
+    { ru: 'Мороженое официально признано овощем', en: 'Ice cream officially declared a vegetable', nl: 'IJs officieel erkend als groente' },
+    { ru: 'Право на второй завтрак', en: 'Right to second breakfast', nl: 'Recht op een tweede ontbijt' },
+  ],
+  fas: [
+    { ru: 'Обязательные аплодисменты на речах вождя (от 15 минут)', en: 'Mandatory applause for the leader (15 min minimum)', nl: 'Verplicht applaus voor de leider (minstens 15 min)' },
+    { ru: 'Налог на улыбки', en: 'Tax on smiling', nl: 'Belasting op glimlachen' },
+    { ru: 'Портрет вождя в каждом туалете', en: 'The leader’s portrait in every toilet', nl: 'Portret van de leider in elk toilet' },
+    { ru: 'Анекдоты про власть приравнены к госизмене', en: 'Jokes about the government count as treason', nl: 'Grappen over de regering gelden als hoogverraad' },
+    { ru: 'Выборы раз в 100 лет', en: 'Elections once every 100 years', nl: 'Verkiezingen eens per 100 jaar' },
+    { ru: 'Министерство правильного мнения', en: 'Ministry of Correct Opinions', nl: 'Ministerie van de Juiste Mening' },
+    { ru: 'Комендантский час с 18:00 (для недовольных — с 17:00)', en: 'Curfew at 6 pm (5 pm for complainers)', nl: 'Avondklok om 18:00 (voor klagers om 17:00)' },
+    { ru: 'Вторник — всенародный день доносов', en: 'Tuesday is National Snitching Day', nl: 'Dinsdag is Nationale Verklikdag' },
+    { ru: 'Обязательный марш по утрам', en: 'Compulsory morning march', nl: 'Verplichte ochtendmars' },
+    { ru: 'Запрет на слово «нет»', en: 'The word “no” is banned', nl: 'Het woord “nee” verboden' },
+    { ru: 'Единая причёска для всех граждан', en: 'One haircut for all citizens', nl: 'Eén kapsel voor alle burgers' },
+    { ru: 'Цензура прогноза погоды', en: 'The weather forecast is censored', nl: 'Censuur op het weerbericht' },
+    { ru: 'Пожизненный срок за опоздание', en: 'Life sentence for being late', nl: 'Levenslang voor te laat komen' },
+    { ru: 'Гимн вместо будильника', en: 'The anthem replaces your alarm clock', nl: 'Het volkslied vervangt je wekker' },
+    { ru: 'Слежка через тостеры', en: 'Surveillance via toasters', nl: 'Spionage via broodroosters' },
+    { ru: 'Закон о законности всех законов', en: 'Law on the Lawfulness of All Laws', nl: 'Wet op de rechtmatigheid van alle wetten' },
+  ],
+};
+const dictLawName = l => ((DICT_LAWS[l.c] || [])[l.i] || {})[LANG] || ((DICT_LAWS[l.c] || [])[l.i] || {}).ru || '';
+const DPW_ICON = { inv: '🔍', peek: '👁️', spec: '🎯', kill: '🔫' };
+let dSel = '', dSelKey = '';
+function dictMyAction(v, me) {
+  const D = v.dict; if (!D || !me) return null;
+  const mine = D.players[me.id] || {}, pend = (v.pending || []).includes(me.id);
+  if (!mine.alive || !pend) return null;
+  const others = v.players.filter(p => (D.players[p.id] || {}).alive && p.id !== me.id);
+  const can = f => Object.fromEntries(others.filter(f).map(p => [p.name, true]));
+  if (v.phase === 'dnom') return { type: 'dnom', targets: can(p => (D.elig || []).includes(p.name)) };
+  if (v.phase === 'dpower' && D.power && D.power !== 'peek') return { type: 'dpow', targets: can(p => D.power !== 'inv' || !D.players[p.id].inv) };
+  return null;
+}
+const dCard = (c, i, cls = '') => `<button type="button" class="dlaw ${c} ${cls}" data-dc="${i}"><i>${c === 'lib' ? '🕊️' : '🦅'}</i><b>${t(c === 'lib' ? 'dCardLib' : 'dCardFas')}</b></button>`;
+const dChip = c => `<span class="dchip ${c}">${c === 'lib' ? '🕊️' : '🦅'}</span>`;
+function renderDictGame(v) {
+  $('#table').classList.remove('bkhide', 'wnightmode'); $('#bunkView').classList.add('hidden');
+  const D = v.dict || { players: {}, laws: [], powers: [] }, me = v.players.find(p => p.id === myId), L = seatLayout(v);
+  const mine = (me && D.players[me.id]) || {};
+  const key = v.phase + '|' + D.round + '|' + (D.power || '');
+  if (key !== dSelKey) { dSelKey = key; dSel = ''; }
+  const act = dictMyAction(v, me);
+  if (dSel && (!act || !act.targets[dSel])) dSel = '';
+  prevView = v;
+  $('#tCode').textContent = roomCode;
+  renderInfo(v, me);
+  $('#tGame').textContent = GAME_ICON.dict + ' ' + t('gDict');
+  $('.felt').dataset.logo = FELT_LOGO.dict;
+  $('.felt').classList.remove('bjmode', 'presmode'); $('.felt').classList.add('logo');
+  setRulesBtn('dict');
+  $('#potChips').innerHTML = ''; tweenTo('pot', 0, 0, 1); $('#pileInfo').classList.add('hidden'); $('#banner').classList.add('hidden');
+  $('#dbtn').style.opacity = 0;
+  // центр: заголовок фазы и две полосы законов
+  const nm = n => `<b>${esc(n || '')}</b>`;
+  let title = '', sub = '';
+  switch (v.phase) {
+    case 'dnom': title = t('dNomT', { n: D.round }); sub = t('dNomS', { name: nm(D.pres) }); break;
+    case 'dvote': title = t('dVoteT'); sub = t('dVoteS', { a: nm(D.pres), b: nm(D.nominee) }); break;
+    case 'dpres': title = t('dPresT'); sub = t('dGov', { a: nm(D.pres), b: nm(D.chan) }); break;
+    case 'dchan': title = t('dChanT'); sub = t('dGov', { a: nm(D.pres), b: nm(D.chan) }); break;
+    case 'dveto': title = t('dVetoT'); sub = t('dGov', { a: nm(D.pres), b: nm(D.chan) }); break;
+    case 'dpower': title = DPW_ICON[D.power] + ' ' + t('dpw_' + D.power); sub = t('dpwd_' + D.power, { name: nm(D.pres) }); break;
+    case 'gameover': if (D.win) title = D.win === 'lib' ? '🕊️ ' + t('vLibWin') : '🐍 ' + t('vFasWin'); break;
+  }
+  const last = D.laws[D.laws.length - 1];
+  const news = last && last.r === D.round && v.phase !== 'gameover' ? `<div class="dnews ${last.c}" style="${animStyle(anim('dlaw' + D.laws.length, 'bannerIn', 700))}">📜 ${esc(dictLawName(last))}</div>` : '';
+  const slot = (c, k) => {
+    const law = D.laws.filter(l => l.c === c)[k];
+    if (law) return `<div class="dslot on ${c}" title="${esc(dictLawName(law))}" style="${animStyle(anim('ds' + c + k, 'pop', 450))}">${c === 'lib' ? '🕊️' : '🦅'}</div>`;
+    const pw = c === 'fas' ? D.powers[k] : null, end = c === 'lib' ? k === 4 : k === 5;
+    return `<div class="dslot ${c}${end ? ' end' : ''}" title="${pw ? esc(t('dpw_' + pw)) : end ? esc(t(c === 'lib' ? 'vLibWin' : 'vFasWin')) : ''}">${end ? (c === 'lib' ? '🏆' : '💀') : pw ? DPW_ICON[pw] : ''}${c === 'fas' && k === 4 ? `<small>${t('dVetoMark')}</small>` : ''}</div>`;
+  };
+  const trackDots = [0, 1, 2].map(i => `<i class="${i < D.track ? 'on' : ''}"></i>`).join('');
+  const timed = v.turnLeft > 0;
+  $('#board').innerHTML = `<div class="wcard dcard" style="${animStyle(anim('dc' + key, 'bannerIn', 600, 0, 'cubic-bezier(.3,1.4,.5,1)'))}">
+    <div class="wt">${title}</div>${sub ? `<div class="ws">${sub}</div>` : ''}${timed ? `<div class="wtimer" id="wTimer"></div>` : ''}
+    <div class="dtracks"><div class="dtrack lib">${[0, 1, 2, 3, 4].map(k => slot('lib', k)).join('')}</div>
+    <div class="dtrack fas">${[0, 1, 2, 3, 4, 5].map(k => slot('fas', k)).join('')}</div></div>
+    <div class="dmeta"><span title="${esc(t('dTrackHint'))}">${t('dTrack')} <span class="dtr">${trackDots}</span></span><span>🂠 ${t('dDeck')} ${D.deck}</span><span>🗑️ ${t('dDisc')} ${D.disc}</span></div>
+    ${news}</div>`;
+  // места
+  const pend = new Set(v.pending || []), lv = D.lastVotes;
+  let sh = '';
+  v.players.forEach((p, i) => {
+    const pos = L[p.id], info = D.players[p.id] || {}, isMe = p.id === myId;
+    const cls = ['seat', 'wseat', 'dseat'];
+    if (isMe) cls.push('me');
+    if (info.inGame && !info.alive) cls.push('dead');
+    if (pend.has(p.id)) cls.push('acting');
+    const targ = act && act.targets[p.name];
+    if (targ) cls.push('wtarget');
+    if (dSel === p.name) cls.push('wsel');
+    if (!p.connected || p.left) cls.push('out');
+    let label = '', ac = 'empty';
+    if (!p.connected || p.left) { label = discLabel(p); ac = 'info'; }
+    else if (info.inGame && !info.alive) { label = '💀 ' + t('dExecuted'); ac = 'fold'; }
+    else if (v.phase === 'dvote') { if (info.voted) { label = '✓ ' + t('stVoted'); ac = 'call'; } else if (pend.has(p.id)) { label = t('stThink'); ac = 'think'; } }
+    else if (lv && lv.v[p.name] !== undefined) { label = lv.v[p.name] ? '👍 ' + t('dJa') : '👎 ' + t('dNein'); ac = lv.v[p.name] ? 'call' : 'fold'; }
+    else if (pend.has(p.id)) { label = t('stThink'); ac = 'think'; }
+    else if (p.sitOut) { label = t('stAway'); ac = 'info'; }
+    const tags = [];
+    if (p.name === D.pres) tags.push(`<span class="dtag pres">🎩 ${t('tagPres')}</span>`);
+    if (p.name === D.chan) tags.push(`<span class="dtag chan">📜 ${t('tagChan')}</span>`);
+    else if (p.name === D.nominee && v.phase === 'dvote') tags.push(`<span class="dtag nom">📜? ${t('tagNom')}</span>`);
+    if ((p.name === D.lastP || p.name === D.lastC) && v.phase === 'dnom' && p.name !== D.pres && !(D.elig || []).includes(p.name)) tags.push(`<span class="dtag lim" title="${esc(t('tagLimitT'))}">⛔</span>`);
+    if (info.inv) tags.push(`<span class="dtag inv" title="${esc(t('tagInvT'))}">🔎</span>`);
+    const roleB = info.role ? `<div class="wrole drole r-${info.role}" style="${animStyle(anim('dr' + v.handNo + p.id + info.role, 'pop', 400))}">${ROLE_ICON[info.role]} ${t('role_' + info.role)}</div>`
+      : info.know ? `<div class="wrole drole k-${info.know}">${t(info.know === 'lib' ? 'knowLib' : 'knowFas')}</div>` : '';
+    const timer = pend.has(p.id) && v.turnLeft > 0 ? '<div class="tbar"><i class="tbarFill"></i></div>' : '';
+    sh += `<div class="${cls.join(' ')}" data-pid="${esc(p.id)}" style="left:${pos.x}%;top:${pos.y}%;${animStyle(anim('seat-' + p.id, 'seatIn', 550, i * 70, 'cubic-bezier(.3,1.4,.5,1)'))}">
+      <div class="act ${ac}"${ffAttr(p)} style="${label ? animStyle(anim(`dl${key}-${p.id}-${ac}`, 'pop', 350)) : ''}">${label ? esc(label) : '&nbsp;'}</div>
+      <div class="plate${p.uid && ACC.on ? ' haspro' : ''}"${targ ? ` data-dt="${esc(p.name)}"` : p.uid && ACC.on ? ` data-uid="${esc(p.uid)}"` : ''}>
+        ${tags.length ? `<div class="dtags">${tags.join('')}</div>` : ''}
+        ${avaHTML(p.name, 'mini')}<div class="nm">${p.rating != null ? tierBadge(p.rating) : ''}${nameHTML(p.name, p.rating, p.uid)}${p.isHost ? ' ⭐' : ''}${vcIcon(p)}</div>
+        ${roleB}${timer}
+      </div></div>`;
+  });
+  $('#seats').innerHTML = sh;
+  renderDictActions(v, me, act);
+  renderFeeds(v);
+  if (!$('#combos').classList.contains('hidden')) renderCombos();
+  renderVictory(v, me);
+  // раскрытие роли в начале
+  if (mine.role && v.handNo && roleShownKey !== roomCode + '|d' + v.handNo && D.round <= 1 && v.phase === 'dnom') {
+    roleShownKey = roomCode + '|d' + v.handNo;
+    const mates = v.players.filter(p => p.id !== myId && (D.players[p.id] || {}).role && D.players[p.id].role !== 'lib');
+    const rr = $('#roleReveal');
+    rr.innerHTML = `<div class="rrcard r-${mine.role}"><small>${t('wYouAre')}</small><div class="rri">${ROLE_ICON[mine.role]}</div><b>${t('role_' + mine.role)}</b><p>${t('rd_' + mine.role)}</p>
+      ${mates.length ? `<div class="rrpack">${mates.map(p => ROLE_ICON[D.players[p.id].role] + ' ' + esc(p.name)).join(' · ')}</div>` : mine.role === 'dict' && D.n > 6 ? `<div class="rrpack">${t('dDictAlone')}</div>` : ''}</div>`;
+    rr.classList.remove('hidden');
+    clearTimeout(rr._t); rr._t = setTimeout(() => rr.classList.add('hidden'), 8000);
+  }
+  const fitKey = v.players.map(p => p.id).join(',') + '|' + myId;
+  if (fitKey !== lastFitKey) { lastFitKey = fitKey; fitTable(); setTimeout(fitTable, 700); }
+}
+function dictPick(name) {
+  const v = view, me = v && v.players.find(p => p.id === myId), act = dictMyAction(v, me);
+  if (!act || !act.targets[name]) return;
+  dSel = dSel === name ? '' : name;
+  actionsKey = ''; renderDictGame(v);
+}
+function renderDictActions(v, me, act) {
+  const bar = $('#actions');
+  if (!me) { bar.innerHTML = `<div class="waittext">${t('spectator')}</div>`; actionsKey = 'spectator'; return; }
+  const D = v.dict || { players: {} }, mine = D.players[me.id] || {}, pend = (v.pending || []).includes(me.id);
+  const key = ['dict', v.phase, D.round, D.power, dSel, pend, mine.alive, mine.role, JSON.stringify(D.hand), JSON.stringify(D.peek), JSON.stringify(D.passed), D.vetoOn, LANG, me.sitOut,
+    v.players.filter(p => (D.players[p.id] || {}).voted).length].join('|');
+  if (key === actionsKey) return;
+  actionsKey = key;
+  const two = (a, b) => `<span class="l1">${a}</span>${b ? `<span class="l2">${b}</span>` : ''}`;
+  const extras = me.sitOut ? `<button class="primary small" data-act="back">${t('backBtn')}</button>` : `<button class="ghost small" data-act="away">${t('awayBtn')}</button>`;
+  const left = `<div class="act-left">${mine.role ? `<div class="myhand">${t('wYourRole')} <b>${ROLE_ICON[mine.role]} ${t('role_' + mine.role)}</b></div>` : ''}<div class="act-extras">${extras}</div></div>`;
+  let line = '', btns = '', cards = '';
+  const sel = dSel ? esc(dSel) : '';
+  const who = n => esc(n || '');
+  if (v.phase === 'gameover' || !mine.role) line = '';
+  else if (!mine.alive) line = t('dDeadMsg');
+  else switch (v.phase) {
+    case 'dnom':
+      if (pend) { line = t('dNomMe'); btns = `<button class="big play" data-act="dnom" ${dSel ? '' : 'disabled'}>${two(t('dNomBtn'), sel)}</button>`; }
+      else line = t('dWaitPres', { name: who(D.pres) });
+      break;
+    case 'dvote': {
+      const n = v.players.filter(p => (D.players[p.id] || {}).voted).length, m = v.players.filter(p => (D.players[p.id] || {}).alive).length;
+      line = t('dVoteMe', { a: who(D.pres), b: who(D.nominee) }) + `<br><small>${t('dVotedN', { n, m })}</small>`;
+      if (pend) btns = `<button class="big wred" data-act="nein">${two('👎 ' + t('dNein'), '')}</button><button class="big play" data-act="ja">${two('👍 ' + t('dJa'), '')}</button>`;
+      else line = t('dVotedWait') + `<br><small>${t('dVotedN', { n, m })}</small>`;
+      break;
+    }
+    case 'dpres':
+      if (pend && D.hand) { line = t('dPresMe'); cards = D.hand.map((c, i) => dCard(c, i, 'disc')).join(''); }
+      else line = t('dWaitPres2', { name: who(D.pres) });
+      break;
+    case 'dchan':
+      if (pend && D.hand) {
+        line = t('dChanMe') + (D.vetoOn ? `<br><small>${t('dVetoHint')}</small>` : '');
+        cards = D.hand.map((c, i) => dCard(c, i, 'take')).join('');
+        if (D.vetoOn) btns = `<button class="big" data-act="dveto">${two('✋ ' + t('dVetoBtn'), '')}</button>`;
+      } else line = (D.passed ? t('dPassed') + ' ' + D.passed.map(dChip).join('') + '<br>' : '') + t('dWaitChan', { name: who(D.chan) });
+      break;
+    case 'dveto':
+      if (pend) { line = t('dVetoMe', { name: who(D.chan) }) + (D.passed ? `<br><small>${t('dPassed')} ${D.passed.map(dChip).join('')}</small>` : ''); btns = `<button class="big" data-act="vno">${two(t('dVetoNoBtn'), '')}</button><button class="big wred" data-act="vyes">${two(t('dVetoYesBtn'), '')}</button>`; }
+      else line = t('dVetoWait', { name: who(D.pres) });
+      break;
+    case 'dpower':
+      if (pend) {
+        if (D.power === 'peek') { line = t('dPeekMe'); cards = (D.peek || []).map((c, i) => dCard(c, 'p' + i, 'peek')).join(''); btns = `<button class="big play" data-act="dok">${two(t('dOk'), '')}</button>`; }
+        else { line = t('dPowMe_' + D.power); btns = `<button class="big ${D.power === 'kill' ? 'wred' : 'play'}" data-act="dpow" ${dSel ? '' : 'disabled'}>${two(DPW_ICON[D.power] + ' ' + t('dPowBtn_' + D.power), sel)}</button>`; }
+      } else line = t('dpwd_' + D.power, { name: who(D.pres) });
+      break;
+  }
+  bar.classList.toggle('myturn', pend);
+  bar.innerHTML = left + (line || btns || cards ? `<div class="act-panel"><div class="sizer ppanel"><div class="pline wline">${line}</div>${cards ? `<div class="dcards">${cards}</div>` : ''}</div>${btns ? `<div class="bigbtns">${btns}</div>` : ''}</div>` : '');
+  bar.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => dictDo(b.dataset.act)));
+  bar.querySelectorAll('.dlaw.disc,.dlaw.take').forEach(b => b.addEventListener('click', () => dictDo(b.classList.contains('disc') ? 'ddisc' : 'denact', +b.dataset.dc)));
+  if (!reduceMotion) bar.querySelectorAll('.act-panel .big, .act-panel .sizer, .dlaw').forEach((el, i) => el.style.animation = `barUp .4s cubic-bezier(.3,1.3,.5,1) ${i * 60}ms backwards`);
+}
+function dictDo(a, i) {
+  if (a === 'away') return send({ t: 'sit', v: true });
+  if (a === 'back') return send({ t: 'sit', v: false });
+  const m = { dnom: ['dnom', dSel], ja: ['dvote', true], nein: ['dvote', false], ddisc: ['ddisc', i], denact: ['denact', i], dveto: ['dveto', null],
+    vyes: ['dvetoans', true], vno: ['dvetoans', false], dpow: ['dpow', dSel], dok: ['dpow', ''] }[a];
+  if (!m) return;
+  if ((a === 'dnom' || a === 'dpow') && !dSel) return;
+  send({ t: 'act', a: m[0], amount: m[1] });
+  dSel = ''; actionsKey = '';
+}
+function renderDictVictory(v, me, el) {
+  const D = v.dict || {}, libWon = D.win === 'lib';
+  const myP = me && v.places.find(p => p.name === me.name), iWon = !!(myP && myP.win);
+  const showFor = 'dict|' + v.handNo + '|' + D.win;
+  const key = [showFor, LANG, isHost, v.places.length].join('|');
+  if (el.classList.contains('hidden')) el.classList.remove('hidden');
+  if (victoryShownFor !== showFor) { victoryShownFor = showFor; if (iWon || !myP) startConfetti(); }
+  if (key === victoryKey) return;
+  victoryKey = key;
+  const rows = v.places.map((pl, i) => `<div class="vplace${pl.win ? ' first' : ''}" style="animation-delay:${1.2 + i * 0.1}s">
+      <div class="med">${ROLE_ICON[pl.role] || ''}</div>${avaHTML(pl.name)}<div class="vn">${esc(pl.name)} <small class="muted">${t('role_' + pl.role)}</small></div>
+      <div class="r">${pl.left ? '🚪 ' + t('vLeft') : pl.win ? `<b class="wwin">${t('vWinTag')}</b>` : `<span class="muted">${t('vLoseTag')}</span>`}${pl.alive ? '' : ' · 💀'}${ratingDeltaHTML(pl.name)}</div></div>`).join('');
+  let btns = '';
+  if (isHost) btns += `<button class="primary" data-v="new">${t('vNewGame')}</button><button data-v="lobby">${t('vLobby')}</button>`;
+  btns += `<button class="ghost" data-v="leave">${t('toMenu')}</button>`;
+  if (!isHost) btns += `<div class="vwait">${t('vWaitHost')}</div>`;
+  const how = t('dHow_' + (D.how || 'laws') + (D.how === 'laws' ? '_' + D.win : ''));
+  $('#vbox').innerHTML = `
+    <div class="trophy">${libWon ? '🕊️' : '🐍'}</div>
+    <div class="vtitle">${myP ? (iWon ? t('vYouWin') : t('vYouLose')) : t(libWon ? 'vLibWin' : 'vFasWin')}</div>
+    <div class="vsub" style="text-align:center;font-size:16px;margin-bottom:4px">${t(libWon ? 'vLibWin' : 'vFasWin')}</div>
+    <div class="vsub" style="text-align:center;font-size:13px;margin-bottom:10px;opacity:.8">${how} · ${dChip('lib')} ${D.lib || 0} · ${dChip('fas')} ${D.fas || 0}</div>
+    <div class="vplaces">${rows}</div>
+    <div class="vbtns">${btns}</div>`;
+  $('#vbox').querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.v;
+    if (a === 'new') send({ t: 'newgame' });
+    else if (a === 'lobby') send({ t: 'tolobby' });
+    else { try { if (peer) peer.destroy(); } catch (e) {} location.reload(); }
+  }));
+}
+
 /* ---- Бункер ---- */
 function ruYears(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'год' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'года' : 'лет'; }
 function bkCardText(k, c) {
@@ -5380,6 +6223,7 @@ function renderGame(v) {
   if (v.settings.game === 'bunk') return renderBunkGame(v);
   $('#table').classList.remove('bkhide'); $('#bunkView').classList.add('hidden');
   if (v.settings.game === 'wolf') return renderWolfGame(v);
+  if (v.settings.game === 'dict') return renderDictGame(v);
   $('#table').classList.remove('wnightmode');
   const game = v.settings.game, isBj = game === 'bj', isPres = game === 'pres';
   const pend = new Set(v.pending || []);
@@ -6126,7 +6970,7 @@ function myComboCat() {
 function renderCombos() {
   const g = view && view.settings ? view.settings.game : 'holdem';
   const box = $('.combos-box');
-  const rk = g === 'bj' ? 'bj' : g === 'pres' ? 'pres' : g === 'wolf' ? 'wolf' : g === 'bunk' ? 'bunk' : '';
+  const rk = g === 'bj' ? 'bj' : g === 'pres' ? 'pres' : g === 'wolf' ? 'wolf' : g === 'bunk' ? 'bunk' : g === 'dict' ? 'dict' : '';
   box.querySelector('h2').textContent = rk ? t(rk + 'RulesTitle') : t('combosTitle');
   box.querySelector('.sub').textContent = rk ? t(rk + 'RulesSub') : t('combosSub');
   $('.combo-tips').classList.toggle('hidden', !!rk);
@@ -6255,6 +7099,7 @@ function renderVictory(v, me) {
   const champ = v.places[0];
   if (v.settings.game === 'wolf') return renderWolfVictory(v, me, el);
   if (v.settings.game === 'bunk') return renderBunkVictory(v, me, el);
+  if (v.settings.game === 'dict') return renderDictVictory(v, me, el);
   const iWon = me && me.name === champ.name;
   const showFor = champ.name + '|' + v.handNo;
   const key = [showFor, LANG, me ? me.stack : '', isHost, v.settings.rebuy, v.places.length].join('|');
@@ -6417,7 +7262,7 @@ const RATING_BASE = 1000;
 const shownR = r => Math.round(r - RATING_BASE);
 const fmtR = r => { const v = shownR(r); return (v < 0 ? '−' : '') + fmt(Math.abs(v)); };
 const BOT_RATING = { easy: 800, normal: 1000, hard: 1200 };
-const rcat = game => ['bj', 'pres', 'wolf', 'bunk'].includes(game) ? 'bj' : 'poker';   // все виды покера — один рейтинг, блэкджек и Президент — другой
+const rcat = game => ['bj', 'pres', 'wolf', 'bunk', 'dict'].includes(game) ? 'bj' : 'poker';   // все виды покера — один рейтинг, блэкджек и Президент — другой
 // пороги в показываемых очках: старт 0 = Серебро, ниже −100 — Бронза
 const TIERS = [[500, 'diamond'], [300, 'plat'], [100, 'gold'], [-100, 'silver'], [-Infinity, 'bronze']];
 function tierOf(r) { const v = shownR(r); return TIERS.find(([min]) => v >= min)[1]; }
@@ -6774,7 +7619,7 @@ async function hostRateGame() {
   const cat = rcat(table.settings.game);
   const list = table.places().map((pl, idx) => {
     const p = players.find(q => q.name === pl.name) || {};
-    return { name: pl.name, place: table.isWolf || table.isBunk ? (pl.win ? 0 : 99) : idx, uid: p.uid || null, bot: p.isBot ? p.botLevel : null };
+    return { name: pl.name, place: table.isWolf || table.isBunk || table.isDict ? (pl.win ? 0 : 99) : idx, uid: p.uid || null, bot: p.isBot ? p.botLevel : null };
   });
   for (const it of list) {
     it.r = RATING_START; it.games = 0;
@@ -6862,6 +7707,7 @@ const STAT_ROWS = {
   bj: ['games', 'wins', 'winrate', 'rounds', 'wonR', 'hits', 'stands', 'busts', 'bjs', 'bigPot'],
   pres: ['games', 'wins', 'winrate', 'rounds', 'kings', 'beggars', 'plays', 'passes', 'cards', 'revos'],
   bunk: ['games', 'wins', 'winrate', 'kicked', 'saved', 'bestPct', 'reveals', 'actions', 'votes'],
+  dict: ['games', 'wins', 'winrate', 'asLib', 'libWins', 'asFas', 'asDict', 'fasWins', 'presT', 'chanT', 'libLaws', 'fasLaws', 'invs', 'dKills', 'dKilled', 'dictElected'],
   wolf: ['games', 'wins', 'winrate', 'asWolf', 'wolfWins', 'asVill', 'survived', 'killed', 'lynched', 'kills', 'seerChecks', 'saves', 'poisons', 'shots', 'votes', 'goodVotes'],
 };
 async function openProfile(uid) {
@@ -6900,7 +7746,7 @@ function renderProfile() {
   const tg = GAMES.reduce((s, g) => s + ((st[g] || {}).games || 0), 0) || ((gm.poker || 0) + (gm.bj || 0));
   const tw = GAMES.reduce((s, g) => s + ((st[g] || {}).wins || 0), 0) || ((wn.poker || 0) + (wn.bj || 0));
   const since = d.created ? new Date(d.created).toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  const o = st[profTab] || {}, kind = ['bj', 'pres', 'wolf', 'bunk'].includes(profTab) ? profTab : 'poker';
+  const o = st[profTab] || {}, kind = ['bj', 'pres', 'wolf', 'bunk', 'dict'].includes(profTab) ? profTab : 'poker';
   const hasAny = Object.keys(o).length > 0;
   const tiles = STAT_ROWS[kind].map(k => `<div class="ptile${k === 'best' ? ' wide' : ''}"><b>${statVal(profTab, k, o)}</b><span>${t('st_' + k)}</span></div>`).join('');
   const av = isAvatar(d.avatar) ? `<div class="ava pava photo"><img src="${d.avatar}" alt=""></div>` : `<div class="ava pava" style="--h:${nameHue(d.name || '?')}">${esc(initials(d.name || '?'))}</div>`;
@@ -7287,7 +8133,7 @@ $('#bunkView').addEventListener('click', e => {
   const tg = e.target.closest('[data-bt]'); if (tg) { bkSel = bkSel === tg.dataset.bt ? '' : tg.dataset.bt; actionsKey = ''; renderBunkGame(v); return; }
   const u = e.target.closest('[data-uid]'); if (u && ACC.on) openProfile(u.dataset.uid);
 });
-$('#seats').addEventListener('click', e => { const wt = e.target.closest('[data-wt]'); if (wt) { wolfPick(wt.dataset.wt); return; } if (e.target.closest('[data-pc]')) return; const r = e.target.closest('[data-uid]'); if (r && ACC.on) openProfile(r.dataset.uid); });
+$('#seats').addEventListener('click', e => { const wt = e.target.closest('[data-wt]'); if (wt) { wolfPick(wt.dataset.wt); return; } const dt = e.target.closest('[data-dt]'); if (dt) { dictPick(dt.dataset.dt); return; } if (e.target.closest('[data-pc]')) return; const r = e.target.closest('[data-uid]'); if (r && ACC.on) openProfile(r.dataset.uid); });
 document.querySelectorAll('.lbBtn').forEach(b => b.addEventListener('click', () => openLeaderboard()));
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $('#' + b.dataset.close).classList.add('hidden')));
 document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
@@ -7367,7 +8213,7 @@ document.addEventListener('keydown', e => {
   if (currentScreen !== 'game' || !view || !$('#combos').classList.contains('hidden')) return;
   if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
   const k = e.key.toLowerCase();
-  if (view.settings.game === 'wolf' || view.settings.game === 'bunk') return;
+  if (view.settings.game === 'wolf' || view.settings.game === 'bunk' || view.settings.game === 'dict') return;
   if (view.phase === 'discard') { const me = presMe(view); if (me && me.cards && /^[1-3]$/.test(k) && me.cards[+k - 1]) doAct('discard', me.cards[+k - 1]); return; }
   if (view.settings.game === 'pres') {   // Президент: Enter — сходить/отдать, P — пас
     if (k === 'enter') { e.preventDefault(); doAct(view.phase === 'trade' ? 'give' : 'play'); }
