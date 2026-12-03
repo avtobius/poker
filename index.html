@@ -1113,6 +1113,8 @@ body.phone #frPops{top:auto;bottom:12px;right:12px;left:12px;width:auto}
 .dtags{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);display:flex;gap:3px;white-space:nowrap;z-index:3}
 .dtag{font-size:clamp(9px,calc(.95cqw*var(--k,1)),12px);font-weight:800;padding:1px 6px;border-radius:7px;background:#1a2a30;border:1px solid rgba(255,255,255,.25)}
 .dtag.pres{background:#3a2a08;border-color:#f2b93b;color:#ffe08a}.dtag.chan{background:#0d2a40;border-color:#5aa7ff;color:#cfe3ff}
+.dtag.conf{background:#3a0d0d;border-color:#ff5a4a;color:#ffc2ba}
+.dfixed{margin-top:calc(.6cqw*var(--k,1));font-size:calc(1.05cqw*var(--k,1));font-weight:800;color:#ffe08a}
 .dtag.nom{background:#0d2a40;border-color:rgba(90,167,255,.6);color:#cfe3ff;opacity:.85}.dtag.lim,.dtag.inv{padding:1px 4px}
 .wrole.r-lib{color:#7fb8ff}.wrole.r-fas{color:#ff8a7a}.wrole.r-dict{color:#ff5a4a;text-shadow:0 0 6px rgba(255,60,40,.6)}
 .wrole.k-lib{color:#9cc8ff}.wrole.k-fas{color:#ff9d90}
@@ -1603,10 +1605,12 @@ function presTitleFor(place, n) {
    Роли: lib — либерал, fas — фашист, dict — диктатор. Колода: 6 синих (либеральных) и 11 красных (фашистских) законов.
    Фазы: dnom — президент выдвигает канцлера, dvote — голосование, dpres — президент сбрасывает 1 из 3,
    dchan — канцлер принимает 1 из 2 (или просит вето), dveto — президент отвечает на вето, dpower — особая сила президента. */
-const DICT_PHASES = ['dnom', 'dvote', 'dpres', 'dchan', 'dveto', 'dpower'];
+const DICT_PHASES = ['dnom', 'dvote', 'dpres', 'dchan', 'dveto', 'dpower', 'dconf'];
 const DICT_LAW_N = { lib: 12, fas: 16 };            // сколько разных названий законов каждого цвета
 function dictFasCount(n) { return n <= 6 ? 1 : n <= 8 ? 2 : 3; }
 // сила президента за 1-й…5-й красный закон (6-й — победа фашистов)
+// в режиме «несменяемый президент» внеочередных выборов нет — вместо них проверка партии
+function dictPowersFor(n, fixed) { const p = dictPowers(n); return fixed ? p.map(x => x === 'spec' ? 'inv' : x) : p; }
 function dictPowers(n) { return n <= 6 ? [null, null, 'peek', 'kill', 'kill'] : n <= 8 ? [null, 'inv', 'spec', 'kill', 'kill'] : ['inv', 'inv', 'spec', 'kill', 'kill']; }
 const dictTeam = p => p && p.dRole === 'lib' ? 'lib' : 'fas';
 // насколько игрок подозрителен по истории правительств (чем больше — тем вероятнее фашист)
@@ -1640,6 +1644,22 @@ function botDictNominate(t, p) {
   if (!pool.length) return pick(el);
   pool.sort((a, b) => dictSusp(t, a) - dictSusp(t, b) + (Math.random() - .5) * .8);
   return pool[0];
+}
+// бот поднимает вотум недоверия, если президент очень подозрителен (или если он враг)
+function botDictWantConf(t, p) {
+  const D = t.dc, pr = D.pres; if (!p.alive || p.name === pr) return false;
+  const k = dictKnown(t, p, pr);
+  if (p.dRole === 'lib') return k === 'fas' || (k !== 'lib' && dictSusp(t, pr) >= 1.6 && Math.random() < 0.5);
+  return k === 'lib' && D.fas >= 2 && Math.random() < 0.25;
+}
+function botDictConfVote(t, p) {
+  const D = t.dc, pr = D.pres, by = D.conf, kp = dictKnown(t, p, pr), kb = dictKnown(t, p, by);
+  if (p.name === pr) return false;
+  if (p.name === by) return true;
+  if (p.dRole === 'lib') { if (kp === 'fas') return true; if (kb === 'fas') return false; return dictSusp(t, pr) - dictSusp(t, by) > 0.8; }
+  if (kp === 'fas' && pr !== p.name) return false;
+  if (kb === 'fas') return true;
+  return Math.random() < 0.4;
 }
 function botDictVote(t, p) {
   const D = t.dc, c = D.nominee, pr = D.pres;
@@ -2179,7 +2199,7 @@ const BOT_NAMES = ['Ada', 'Bip', 'Chip', 'Dex', 'Echo', 'Flux', 'Gizmo', 'Hex', 
 class PokerTable {
   constructor(opts = {}) {
     // game: holdem | omaha | pine (Crazy Pineapple) | bj (блэкджек, все против всех) | pres (Президент)
-    this.settings = { game: 'holdem', startStack: 1000, sb: 10, bb: 20, ante: 50, turnTime: 30, rebuy: true, rounds: 5, talkTime: 120, wroles: { seer: true, witch: true, hunter: true } };
+    this.settings = { game: 'holdem', startStack: 1000, sb: 10, bb: 20, ante: 50, turnTime: 30, rebuy: true, rounds: 5, talkTime: 120, wroles: { seer: true, witch: true, hunter: true }, dfixed: false };
     this.nextDelay = opts.nextDelay ?? 6000;      // пауза между раздачами
     this.runoutDelay = opts.runoutDelay ?? 1300;  // пауза между улицами при олл-ине
     this.trickDelay = opts.trickDelay ?? 1100;
@@ -2371,7 +2391,8 @@ class PokerTable {
     const talkTime = int(s.talkTime, 0, 900, cur.talkTime ?? 120);
     const wr = s.wroles && typeof s.wroles === 'object' ? s.wroles : (cur.wroles || {});
     const wroles = { seer: wr.seer !== false, witch: wr.witch !== false, hunter: wr.hunter !== false };
-    this.settings = { game, startStack, sb, bb, ante, turnTime, rebuy: !!s.rebuy, rounds, talkTime, wroles };
+    const dfixed = s.dfixed === undefined ? !!cur.dfixed : !!s.dfixed;
+    this.settings = { game, startStack, sb, bb, ante, turnTime, rebuy: !!s.rebuy, rounds, talkTime, wroles, dfixed };
     this.changed(); return null;
   }
   rebuy(id) {
@@ -3229,7 +3250,7 @@ class PokerTable {
     this.dc = { n, f, lib: 0, fas: 0, track: 0, deck: shuffle([...Array(6).fill('lib'), ...Array(11).fill('fas')]), disc: [],
       pres: pick(ps).name, nominee: null, chan: null, lastP: null, lastC: null, votes: {}, lastVotes: null, hand: [], passed: null,
       power: null, peek: null, laws: [], used: { lib: [], fas: [] }, hist: [], round: 0, step: 0, specTo: null, rotFrom: null,
-      vetoDenied: false, lastInv: null, lastKill: null };
+      vetoDenied: false, lastInv: null, lastKill: null, fixed: !!this.settings.dfixed, conf: null, confUsed: false };
     this.dwin = null; this.dhow = null;
     this.addLog('dRoles', { n, w: f });
     this.dictNominate(true);
@@ -3268,12 +3289,14 @@ class PokerTable {
   }
   dictNominate(first) {
     const D = this.dc;
-    if (!first) {
+    const presAlive = () => { const q = this.players.find(x => x.name === D.pres); return q && q.alive; };
+    if (!first && D.fixed) { if (!presAlive()) D.pres = this.dictNextAlive(D.pres); }   // несменяемый: остаётся, пока жив и не снят
+    else if (!first) {
       if (D.specTo) { D.pres = D.specTo; D.specTo = null; }                         // внеочередные выборы
       else if (D.rotFrom) { D.pres = this.dictNextAlive(D.rotFrom); D.rotFrom = null; }   // после них — дальше по кругу
       else D.pres = this.dictNextAlive(D.pres);
     }
-    D.round++; D.nominee = null; D.chan = null; D.votes = {}; D.hand = []; D.passed = null; D.power = null; D.peek = null; D.vetoDenied = false;
+    D.round++; D.nominee = null; D.chan = null; D.votes = {}; D.hand = []; D.passed = null; D.power = null; D.peek = null; D.vetoDenied = false; D.conf = null; D.confUsed = false;
     const pr = this.players.find(p => p.name === D.pres);
     if (pr) this.stat(pr, 'presT');
     this.addLog('dRound', { n: D.round, name: D.pres });
@@ -3296,6 +3319,34 @@ class PokerTable {
       this.addLog('dRejected', { a: D.pres, name: D.nominee, ja, nein });
       this.dictFail();
     }
+  }
+  // итог вотума недоверия: больше половины «за» — президента снимают, его место занимает тот, кто поднял вотум
+  dictConfEnd() {
+    const D = this.dc, alive = this.dictAlive();
+    const ja = alive.filter(p => D.votes[p.name] === true).length, nein = alive.length - ja;
+    D.lastVotes = { r: D.round, v: { ...D.votes }, ok: ja > alive.length / 2 };
+    const old = D.pres, by = D.conf;
+    if (ja > alive.length / 2 && by) {
+      this.addLog('dConfYes', { a: old, name: by, ja, nein });
+      const q = this.players.find(x => x.name === old); if (q) this.stat(q, 'ousted');
+      D.pres = by; D.lastC = null;
+      this.dictNominate(true);
+      D.confUsed = true;              // новому президенту в этот же раунд вотум не объявляют
+      this.changed();
+      return;
+    }
+    this.addLog('dConfNo', { a: old, name: by, ja, nein });
+    D.conf = null;
+    D.track++;
+    if (D.track >= 3) {
+      D.track = 0; this.dictRefill();
+      const card = D.deck.shift(); D.lastC = null;
+      this.addLog('dChaos');
+      if (this.dictEnact(card, true)) return;
+    }
+    // президент тот же — продолжает выбирать канцлера
+    D.nominee = null; D.votes = {};
+    this.dictPhase('dnom', [D.pres], this.settings.talkTime);
   }
   // правительство не сформировано: счётчик выборов +1, на третьем — принимается верхний закон колоды
   dictFail() {
@@ -3325,7 +3376,7 @@ class PokerTable {
     if (D.fas >= 6) { this.dictWin('fas', 'laws'); return true; }
     this.dictRefill();
     if (!chaos && card === 'fas') {
-      const pw = dictPowers(D.n)[D.fas - 1];
+      const pw = dictPowersFor(D.n, D.fixed)[D.fas - 1];
       if (pw) {
         D.power = pw; if (pw === 'peek') D.peek = D.deck.slice(0, 3);
         this.addLog('dPower', { name: D.pres, pw });
@@ -3346,8 +3397,18 @@ class PokerTable {
   dictAct(id, type, arg) {
     const p = this.find(id); if (!p) return 'notSeated';
     if (!DICT_PHASES.includes(this.phase)) return 'cantActNow';
+    const D = this.dc;
+    // вотум недоверия: поднять может любой живой, кроме президента, раз за раунд, пока президент выбирает канцлера
+    if (type === 'dconf') {
+      if (!D.fixed || this.phase !== 'dnom' || D.confUsed || !p.alive || !p.dRole || p.left || p.name === D.pres) return 'cantActNow';
+      D.conf = p.name; D.confUsed = true; D.votes = {};
+      this.stat(p, 'confs');
+      this.addLog('dConf', { a: p.name, name: D.pres });
+      this.dictPhase('dconf', this.dictAlive().map(q => q.name), this.settings.turnTime);
+      return null;
+    }
     if (!this.pending.has(p.name)) return 'notYourTurn';
-    const D = this.dc; p.timeouts = 0;
+    p.timeouts = 0;
     switch (type) {
       case 'dnom': {
         if (this.phase !== 'dnom') return 'cantActNow';
@@ -3358,9 +3419,9 @@ class PokerTable {
         return null;
       }
       case 'dvote': {
-        if (this.phase !== 'dvote') return 'cantActNow';
+        if (this.phase !== 'dvote' && this.phase !== 'dconf') return 'cantActNow';
         D.votes[p.name] = !!arg; this.pending.delete(p.name);
-        if (!this.pending.size) this.dictVoteEnd(); else this.changed();
+        if (!this.pending.size) { if (this.phase === 'dconf') this.dictConfEnd(); else this.dictVoteEnd(); } else this.changed();
         return null;
       }
       case 'ddisc': {
@@ -3421,6 +3482,7 @@ class PokerTable {
     switch (this.phase) {
       case 'dnom': { const n = botDictNominate(this, p) || this.dictEligible()[0]; if (n) this.dictAct(p.id, 'dnom', n); break; }
       case 'dvote': this.dictAct(p.id, 'dvote', true); break;
+      case 'dconf': this.dictAct(p.id, 'dvote', false); break;
       case 'dpres': this.dictAct(p.id, 'ddisc', randInt(D.hand.length)); break;
       case 'dchan': this.dictAct(p.id, 'denact', randInt(D.hand.length)); break;
       case 'dveto': this.dictAct(p.id, 'dvetoans', false); break;
@@ -3440,9 +3502,9 @@ class PokerTable {
     const isPres = !!me && me.name === D.pres, isChan = !!me && me.name === D.chan;
     return {
       n: D.n, f: D.f, lib: D.lib, fas: D.fas, track: D.track, deck: D.deck.length, disc: D.disc.length, round: D.round,
-      powers: dictPowers(D.n), vetoOn: D.fas >= 5 && !D.vetoDenied,
+      powers: dictPowersFor(D.n, D.fixed), vetoOn: D.fas >= 5 && !D.vetoDenied, fixed: D.fixed, conf: D.conf, confUsed: D.confUsed,
       pres: D.pres, nominee: D.nominee, chan: D.chan, lastP: D.lastP, lastC: D.lastC,
-      lastVotes: D.lastVotes && D.lastVotes.r === D.round && this.phase !== 'dvote' ? D.lastVotes : null,
+      lastVotes: D.lastVotes && D.lastVotes.r === D.round && this.phase !== 'dvote' && this.phase !== 'dconf' ? D.lastVotes : null,
       hand: (this.phase === 'dpres' && isPres) || (this.phase === 'dchan' && isChan) ? D.hand.slice() : null,
       passed: isPres && (this.phase === 'dchan' || this.phase === 'dveto') ? (D.passed || []).slice() : null,
       power: this.phase === 'dpower' ? D.power : null,
@@ -3453,7 +3515,7 @@ class PokerTable {
       win: this.dwin || null, how: this.dhow || null,
       players: Object.fromEntries(this.players.map(p => [p.id, {
         role: roleOf(p), alive: !!p.alive, inGame: !!p.dRole, inv: !!p.dInvd, know: me && me.dKnow ? me.dKnow[p.name] || null : null,
-        voted: this.phase === 'dvote' && D.votes[p.name] !== undefined,
+        voted: (this.phase === 'dvote' || this.phase === 'dconf') && D.votes[p.name] !== undefined,
       }])),
     };
   }
@@ -3949,6 +4011,13 @@ const I18N = {
     dPowBtn_inv: 'Проверить', dPowBtn_spec: 'Назначить', dPowBtn_kill: 'Казнить',
     dDeadMsg: 'Тебя казнили 💀 Смотри игру. В голосовом говорить можно только с другими казнёнными.',
     dCardLib: 'Либеральный', dCardFas: 'Фашистский', dTrack: 'Провалы', dTrackHint: 'Три проваленных голосования подряд — принимается случайный закон', dDeck: 'колода', dDisc: 'сброс', dVetoMark: 'вето',
+    sDFixed: 'Несменяемый президент — правит, пока не снимут вотумом недоверия', dFixedTag: '👑 Несменяемый президент',
+    'l.dConf': '✊ {a} объявляет вотум недоверия президенту {name}!', 'l.dConfYes': '✊ Вотум прошёл ({ja} за, {nein} против): {a} снят, новый президент — {name}',
+    'l.dConfNo': '🛡️ Вотум провалился ({ja} за, {nein} против): {a} остаётся президентом',
+    dConfT: 'Вотум недоверия', dConfS: '{a} хочет снять президента {b} и занять его место', dConfBtn: 'Вотум недоверия',
+    dConfHint: 'Не доверяешь президенту? Подними вотум: если больше половины «за» — президентом станешь ты. Провал = +1 к счётчику провалов.',
+    dConfMe: 'Снять президента {b}? Новым президентом станет {a}', dConfYesBtn: 'Снять', dConfNoBtn: 'Оставить', tagConf: 'Бунтарь',
+    st_confs: 'Объявил вотумов недоверия', st_ousted: 'Снят вотумом',
     tagPres: 'Президент', tagChan: 'Канцлер', tagNom: 'Кандидат', tagLimitT: 'Был в прошлом правительстве — нельзя выбрать канцлером', tagInvT: 'Партию этого игрока уже проверяли',
     knowLib: '🔍 либерал', knowFas: '🔍 фашист', stVoted: 'Голос', dExecuted: 'Казнён',
     vLibWin: 'Либералы победили!', vFasWin: 'Фашисты победили!',
@@ -3970,6 +4039,7 @@ const I18N = {
       '<b>Вето</b> — после 5-го красного закона: канцлер может предложить отменить оба закона, если президент согласится. Это считается проваленным голосованием.',
       '🕊️ <b>Либералы побеждают</b>, если приняли 5 синих законов или казнили Диктатора.',
       '🐍 <b>Фашисты побеждают</b>, если приняли 6 красных законов или после 3-го красного закона канцлером выбрали Диктатора.',
+      '👑 <b>Несменяемый президент</b> (настройка в лобби): президент не меняется по кругу. Любой может объявить <b>вотум недоверия</b> — если больше половины «за», он становится президентом сам. Внеочередных выборов нет.',
       'Казнённые выбывают и молчат: в голосовом чате они слышат только друг друга.',
     ],
     gBunk: 'Бункер', gBunkD: 'Докажи, что именно ты достоин места в бункере',
@@ -4235,6 +4305,13 @@ const I18N = {
     dPowBtn_inv: 'Investigate', dPowBtn_spec: 'Appoint', dPowBtn_kill: 'Execute',
     dDeadMsg: 'You were executed 💀 Watch the game. In voice chat you can only talk to other executed players.',
     dCardLib: 'Liberal', dCardFas: 'Fascist', dTrack: 'Failed votes', dTrackHint: 'Three failed votes in a row — a random law is enacted', dDeck: 'deck', dDisc: 'discard', dVetoMark: 'veto',
+    sDFixed: 'Permanent president — rules until removed by a no-confidence vote', dFixedTag: '👑 Permanent president',
+    'l.dConf': '✊ {a} calls a no-confidence vote against president {name}!', 'l.dConfYes': '✊ No-confidence passed ({ja} yes, {nein} no): {a} is removed, new president — {name}',
+    'l.dConfNo': '🛡️ No-confidence failed ({ja} yes, {nein} no): {a} stays president',
+    dConfT: 'No-confidence vote', dConfS: '{a} wants to remove president {b} and take their place', dConfBtn: 'No-confidence vote',
+    dConfHint: 'Don’t trust the president? Call a vote: if more than half agree, you become president. Failing adds +1 to the failed-votes counter.',
+    dConfMe: 'Remove president {b}? {a} would become the new president', dConfYesBtn: 'Remove', dConfNoBtn: 'Keep', tagConf: 'Rebel',
+    st_confs: 'No-confidence votes called', st_ousted: 'Removed by no-confidence',
     tagPres: 'President', tagChan: 'Chancellor', tagNom: 'Nominee', tagLimitT: 'In the last government — can’t be chancellor', tagInvT: 'This player’s party has been investigated',
     knowLib: '🔍 liberal', knowFas: '🔍 fascist', stVoted: 'Voted', dExecuted: 'Executed',
     vLibWin: 'Liberals win!', vFasWin: 'Fascists win!',
@@ -4256,6 +4333,7 @@ const I18N = {
       '<b>Veto</b> — after the 5th red law: the chancellor may propose discarding both laws if the president agrees. This counts as a failed vote.',
       '🕊️ <b>Liberals win</b> with 5 blue laws or by executing the Dictator.',
       '🐍 <b>Fascists win</b> with 6 red laws or by electing the Dictator as chancellor after the 3rd red law.',
+      '👑 <b>Permanent president</b> (lobby option): the president doesn’t rotate. Anyone can call a <b>no-confidence vote</b> — if more than half agree, they become president themselves. No special elections.',
       'Executed players are out and silent: in voice chat they only hear each other.',
     ],
     gBunk: 'Bunker', gBunkD: 'Prove that you deserve a place in the bunker',
@@ -4521,6 +4599,13 @@ const I18N = {
     dPowBtn_inv: 'Onderzoeken', dPowBtn_spec: 'Benoemen', dPowBtn_kill: 'Executeren',
     dDeadMsg: 'Je bent geëxecuteerd 💀 Kijk mee. In de spraakchat praat je alleen met andere geëxecuteerden.',
     dCardLib: 'Liberaal', dCardFas: 'Fascistisch', dTrack: 'Mislukt', dTrackHint: 'Drie mislukte stemmingen op rij — er wordt een willekeurige wet aangenomen', dDeck: 'stapel', dDisc: 'aflegstapel', dVetoMark: 'veto',
+    sDFixed: 'Vaste president — regeert tot een motie van wantrouwen hem afzet', dFixedTag: '👑 Vaste president',
+    'l.dConf': '✊ {a} dient een motie van wantrouwen in tegen president {name}!', 'l.dConfYes': '✊ Motie aangenomen ({ja} voor, {nein} tegen): {a} is afgezet, nieuwe president — {name}',
+    'l.dConfNo': '🛡️ Motie verworpen ({ja} voor, {nein} tegen): {a} blijft president',
+    dConfT: 'Motie van wantrouwen', dConfS: '{a} wil president {b} afzetten en zijn plaats innemen', dConfBtn: 'Motie van wantrouwen',
+    dConfHint: 'Vertrouw je de president niet? Dien een motie in: is meer dan de helft voor, dan word jij president. Mislukt = +1 op de teller.',
+    dConfMe: 'President {b} afzetten? {a} wordt dan de nieuwe president', dConfYesBtn: 'Afzetten', dConfNoBtn: 'Laten zitten', tagConf: 'Rebel',
+    st_confs: 'Moties ingediend', st_ousted: 'Afgezet door motie',
     tagPres: 'President', tagChan: 'Kanselier', tagNom: 'Kandidaat', tagLimitT: 'Zat in de vorige regering — kan geen kanselier worden', tagInvT: 'De partij van deze speler is al onderzocht',
     knowLib: '🔍 liberaal', knowFas: '🔍 fascist', stVoted: 'Gestemd', dExecuted: 'Geëxecuteerd',
     vLibWin: 'Liberalen winnen!', vFasWin: 'Fascisten winnen!',
@@ -4542,6 +4627,7 @@ const I18N = {
       '<b>Veto</b> — na de 5e rode wet: de kanselier kan voorstellen beide wetten te schrappen als de president akkoord gaat. Dit telt als mislukte stemming.',
       '🕊️ <b>Liberalen winnen</b> met 5 blauwe wetten of door de Dictator te executeren.',
       '🐍 <b>Fascisten winnen</b> met 6 rode wetten of door de Dictator na de 3e rode wet tot kanselier te kiezen.',
+      '👑 <b>Vaste president</b> (lobby-optie): de president rouleert niet. Iedereen kan een <b>motie van wantrouwen</b> indienen — is meer dan de helft voor, dan wordt hij zelf president. Geen speciale verkiezingen.',
       'Geëxecuteerden liggen eruit en zwijgen: in de spraakchat horen ze alleen elkaar.',
     ],
     gBunk: 'Bunker', gBunkD: 'Bewijs dat jij een plek in de bunker verdient',
@@ -4892,16 +4978,27 @@ function scheduleBots() {
     return;
   }
   if (DICT_PHASES.includes(table.phase) && table.dc) {
+    // несменяемый президент: бот может поднять вотум недоверия (один раз за раунд решает каждый бот)
+    if (table.phase === 'dnom' && table.dc.fixed && !table.dc.confUsed) {
+      const ck = 'conf|' + table.dc.round + '|' + table.dc.step;
+      if (ck !== botConfKey) {
+        botConfKey = ck;
+        const step0 = table.dc.step;
+        const rebels = table.players.filter(b => b.isBot && b.alive && b.name !== table.dc.pres && botDictWantConf(table, b));
+        if (rebels.length) { const b = pick(rebels); setTimeout(() => { if (table.dc && table.dc.step === step0 && table.phase === 'dnom' && !table.dc.confUsed) table.act(b.id, 'dconf'); }, 900 + Math.random() * 1200); }
+      }
+    }
     const bots = table.players.filter(p => p.isBot && table.pending.has(p.name));
     const mk = ['dict', table.phase, table.dc.step, bots.map(b => b.name).join(',')].join('|');
     if (!bots.length || mk === botMultiKey) return;
     botMultiKey = mk;
-    const step = table.dc.step, slow = table.phase === 'dnom' ? 2600 : table.phase === 'dvote' ? 1400 : 1900;
+    const step = table.dc.step, slow = table.phase === 'dnom' ? 2600 : table.phase === 'dvote' || table.phase === 'dconf' ? 1400 : 1900;
     bots.forEach((b, i) => setTimeout(() => {
       if (!table.dc || table.dc.step !== step || !table.pending.has(b.name)) return;
       switch (table.phase) {
         case 'dnom': table.act(b.id, 'dnom', botDictNominate(table, b)); break;
         case 'dvote': table.act(b.id, 'dvote', botDictVote(table, b)); break;
+        case 'dconf': table.act(b.id, 'dvote', botDictConfVote(table, b)); break;
         case 'dpres': table.act(b.id, 'ddisc', botDictDiscard(table, b)); break;
         case 'dchan': if (table.dc.fas >= 5 && !table.dc.vetoDenied && botDictWantVeto(table, b)) table.act(b.id, 'dveto'); else table.act(b.id, 'denact', botDictEnact(table, b)); break;
         case 'dveto': table.act(b.id, 'dvetoans', botDictVetoAns(table, b)); break;
@@ -5404,6 +5501,7 @@ function renderLobby(v) {
         <div class="field" style="grid-column:1/-1"><small class="muted">${t('bHint')}</small></div>` :
         s.game === 'dict' ? `<div class="field"><label>${t('sDictTime')}</label><input type="number" id="sTime" min="0" max="300"></div>
         <div class="field"><label>${t('sDictTalk')}</label><input type="number" id="sTalk" min="0" max="900"></div>
+        <label class="check" style="grid-column:1/-1"><input type="checkbox" id="sDFixed"> 👑 ${t('sDFixed')}</label>
         <div class="field" style="grid-column:1/-1"><small class="muted">${t('dHint')}</small></div>` :
         s.game === 'wolf' ? `<div class="field"><label>${t('sWolfTime')}</label><input type="number" id="sTime" min="0" max="300"></div>
         <div class="field"><label>${t('sTalk')}</label><input type="number" id="sTalk" min="0" max="900"></div>
@@ -5419,6 +5517,7 @@ function renderLobby(v) {
       const val = (id, def) => { const el = document.getElementById(id); return el ? el.value : def; };
       const sendS = game => { const cur = view.settings; send({ t: 'settings', s: { game: game || cur.game, startStack: val('sStack', cur.startStack), turnTime: val('sTime', cur.turnTime),
         sb: val('sSb', cur.sb), bb: val('sBb', cur.bb), ante: val('sAnte', cur.ante), rounds: val('sRounds', cur.rounds), talkTime: val('sTalk', cur.talkTime),
+        dfixed: $('#sDFixed') ? $('#sDFixed').checked : cur.dfixed,
         wroles: box.querySelector('[data-wrole]') ? Object.fromEntries([...box.querySelectorAll('[data-wrole]')].map(c => [c.dataset.wrole, c.checked])) : cur.wroles, rebuy: $('#sRebuy') ? $('#sRebuy').checked : cur.rebuy } }); };
       box.querySelectorAll('input').forEach(el => el.addEventListener('change', () => sendS()));
       box.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => sendS(b.dataset.game)));
@@ -5427,6 +5526,7 @@ function renderLobby(v) {
     if ($('#sStack')) { $('#sStack').value = s.startStack; $('#sRebuy').checked = s.rebuy; }
     if ($('#sRounds')) $('#sRounds').value = s.rounds;
     if ($('#sTalk')) $('#sTalk').value = s.talkTime;
+    if ($('#sDFixed')) $('#sDFixed').checked = !!s.dfixed;
     box.querySelectorAll('[data-wrole]').forEach(c => { c.checked = !s.wroles || s.wroles[c.dataset.wrole] !== false; });
     if ($('#sSb')) { $('#sSb').value = s.sb; $('#sBb').value = s.bb; }
     if ($('#sAnte')) $('#sAnte').value = s.ante;
@@ -5438,7 +5538,7 @@ function renderLobby(v) {
     box.innerHTML = `<div style="grid-column:1/-1;font-size:14px;line-height:1.7">
       <div class="gamechip">${GAME_ICON[s.game]} <b>${t(GAME_KEY[s.game])}</b> — ${t(GAME_KEY[s.game] + 'D')}</div>
       ${s.game === 'bunk' ? `${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b> · ${t('sTalk').split(',')[0]}: <b>${s.talkTime ? s.talkTime + ' ' + t('sec') : t('noLimit')}</b><br><small class="muted">${t('bHint')}</small></div>` :
-      s.game === 'dict' ? `${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b> · ${t('sDictTalk').split(',')[0]}: <b>${s.talkTime ? s.talkTime + ' ' + t('sec') : t('noLimit')}</b><br><small class="muted">${t('dHint')}</small></div>` :
+      s.game === 'dict' ? `${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b> · ${t('sDictTalk').split(',')[0]}: <b>${s.talkTime ? s.talkTime + ' ' + t('sec') : t('noLimit')}</b>${s.dfixed ? '<br>' + t('dFixedTag') : ''}<br><small class="muted">${t('dHint')}</small></div>` :
       s.game === 'wolf' ? `${t('sRoles')}: <b>${['seer', 'witch', 'hunter'].filter(r => !s.wroles || s.wroles[r] !== false).map(r => ROLE_ICON[r] + ' ' + t('role_' + r)).join(', ') || '—'}</b><br>
         ${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b> · ${t('sTalk').split(',')[0]}: <b>${s.talkTime ? s.talkTime + ' ' + t('sec') : t('noLimit')}</b></div>` :
       s.game === 'pres' ? `${t('iRounds')}: <b>${s.rounds}</b> · ${t('iTime')}: <b>${s.turnTime ? s.turnTime + ' ' + t('sec') : t('noLimit')}</b></div>` : `
@@ -5848,7 +5948,7 @@ const DICT_LAWS = {
 };
 const dictLawName = l => ((DICT_LAWS[l.c] || [])[l.i] || {})[LANG] || ((DICT_LAWS[l.c] || [])[l.i] || {}).ru || '';
 const DPW_ICON = { inv: '🔍', peek: '👁️', spec: '🎯', kill: '🔫' };
-let dSel = '', dSelKey = '';
+let dSel = '', dSelKey = '', botConfKey = '';
 function dictMyAction(v, me) {
   const D = v.dict; if (!D || !me) return null;
   const mine = D.players[me.id] || {}, pend = (v.pending || []).includes(me.id);
@@ -5884,6 +5984,7 @@ function renderDictGame(v) {
   switch (v.phase) {
     case 'dnom': title = t('dNomT', { n: D.round }); sub = t('dNomS', { name: nm(D.pres) }); break;
     case 'dvote': title = t('dVoteT'); sub = t('dVoteS', { a: nm(D.pres), b: nm(D.nominee) }); break;
+    case 'dconf': title = '✊ ' + t('dConfT'); sub = t('dConfS', { a: nm(D.conf), b: nm(D.pres) }); break;
     case 'dpres': title = t('dPresT'); sub = t('dGov', { a: nm(D.pres), b: nm(D.chan) }); break;
     case 'dchan': title = t('dChanT'); sub = t('dGov', { a: nm(D.pres), b: nm(D.chan) }); break;
     case 'dveto': title = t('dVetoT'); sub = t('dGov', { a: nm(D.pres), b: nm(D.chan) }); break;
@@ -5904,6 +6005,7 @@ function renderDictGame(v) {
     <div class="wt">${title}</div>${sub ? `<div class="ws">${sub}</div>` : ''}${timed ? `<div class="wtimer" id="wTimer"></div>` : ''}
     <div class="dtracks"><div class="dtrack lib">${[0, 1, 2, 3, 4].map(k => slot('lib', k)).join('')}</div>
     <div class="dtrack fas">${[0, 1, 2, 3, 4, 5].map(k => slot('fas', k)).join('')}</div></div>
+    ${D.fixed ? `<div class="dfixed">${t('dFixedTag')}</div>` : ''}
     <div class="dmeta"><span title="${esc(t('dTrackHint'))}">${t('dTrack')} <span class="dtr">${trackDots}</span></span><span>🂠 ${t('dDeck')} ${D.deck}</span><span>🗑️ ${t('dDisc')} ${D.disc}</span></div>
     ${news}</div>`;
   // места
@@ -5922,7 +6024,7 @@ function renderDictGame(v) {
     let label = '', ac = 'empty';
     if (!p.connected || p.left) { label = discLabel(p); ac = 'info'; }
     else if (info.inGame && !info.alive) { label = '💀 ' + t('dExecuted'); ac = 'fold'; }
-    else if (v.phase === 'dvote') { if (info.voted) { label = '✓ ' + t('stVoted'); ac = 'call'; } else if (pend.has(p.id)) { label = t('stThink'); ac = 'think'; } }
+    else if (v.phase === 'dvote' || v.phase === 'dconf') { if (info.voted) { label = '✓ ' + t('stVoted'); ac = 'call'; } else if (pend.has(p.id)) { label = t('stThink'); ac = 'think'; } }
     else if (lv && lv.v[p.name] !== undefined) { label = lv.v[p.name] ? '👍 ' + t('dJa') : '👎 ' + t('dNein'); ac = lv.v[p.name] ? 'call' : 'fold'; }
     else if (pend.has(p.id)) { label = t('stThink'); ac = 'think'; }
     else if (p.sitOut) { label = t('stAway'); ac = 'info'; }
@@ -5930,6 +6032,7 @@ function renderDictGame(v) {
     if (p.name === D.pres) tags.push(`<span class="dtag pres">🎩 ${t('tagPres')}</span>`);
     if (p.name === D.chan) tags.push(`<span class="dtag chan">📜 ${t('tagChan')}</span>`);
     else if (p.name === D.nominee && v.phase === 'dvote') tags.push(`<span class="dtag nom">📜? ${t('tagNom')}</span>`);
+    if (p.name === D.conf && v.phase === 'dconf') tags.push(`<span class="dtag conf">✊ ${t('tagConf')}</span>`);
     if ((p.name === D.lastP || p.name === D.lastC) && v.phase === 'dnom' && p.name !== D.pres && !(D.elig || []).includes(p.name)) tags.push(`<span class="dtag lim" title="${esc(t('tagLimitT'))}">⛔</span>`);
     if (info.inv) tags.push(`<span class="dtag inv" title="${esc(t('tagInvT'))}">🔎</span>`);
     const roleB = info.role ? `<div class="wrole drole r-${info.role}" style="${animStyle(anim('dr' + v.handNo + p.id + info.role, 'pop', 400))}">${ROLE_ICON[info.role]} ${t('role_' + info.role)}</div>`
@@ -5971,7 +6074,7 @@ function renderDictActions(v, me, act) {
   const bar = $('#actions');
   if (!me) { bar.innerHTML = `<div class="waittext">${t('spectator')}</div>`; actionsKey = 'spectator'; return; }
   const D = v.dict || { players: {} }, mine = D.players[me.id] || {}, pend = (v.pending || []).includes(me.id);
-  const key = ['dict', v.phase, D.round, D.power, dSel, pend, mine.alive, mine.role, JSON.stringify(D.hand), JSON.stringify(D.peek), JSON.stringify(D.passed), D.vetoOn, LANG, me.sitOut,
+  const key = ['dict', v.phase, D.round, D.pres, D.chan, D.nominee, D.conf, D.power, dSel, pend, D.confUsed, mine.alive, mine.role, JSON.stringify(D.hand), JSON.stringify(D.peek), JSON.stringify(D.passed), D.vetoOn, LANG, me.sitOut,
     v.players.filter(p => (D.players[p.id] || {}).voted).length].join('|');
   if (key === actionsKey) return;
   actionsKey = key;
@@ -5986,8 +6089,17 @@ function renderDictActions(v, me, act) {
   else switch (v.phase) {
     case 'dnom':
       if (pend) { line = t('dNomMe'); btns = `<button class="big play" data-act="dnom" ${dSel ? '' : 'disabled'}>${two(t('dNomBtn'), sel)}</button>`; }
-      else line = t('dWaitPres', { name: who(D.pres) });
+      else {
+        line = t('dWaitPres', { name: who(D.pres) });
+        if (D.fixed && !D.confUsed) { line += `<br><small>${t('dConfHint')}</small>`; btns = `<button class="big wred" data-act="dconf">${two('✊ ' + t('dConfBtn'), who(D.pres))}</button>`; }
+      }
       break;
+    case 'dconf': {
+      const n = v.players.filter(p => (D.players[p.id] || {}).voted).length, m = v.players.filter(p => (D.players[p.id] || {}).alive).length;
+      if (pend) { line = t('dConfMe', { a: who(D.conf), b: who(D.pres) }) + `<br><small>${t('dVotedN', { n, m })}</small>`; btns = `<button class="big" data-act="nein">${two('🛡️ ' + t('dConfNoBtn'), '')}</button><button class="big wred" data-act="ja">${two('✊ ' + t('dConfYesBtn'), '')}</button>`; }
+      else line = t('dVotedWait') + `<br><small>${t('dVotedN', { n, m })}</small>`;
+      break;
+    }
     case 'dvote': {
       const n = v.players.filter(p => (D.players[p.id] || {}).voted).length, m = v.players.filter(p => (D.players[p.id] || {}).alive).length;
       line = t('dVoteMe', { a: who(D.pres), b: who(D.nominee) }) + `<br><small>${t('dVotedN', { n, m })}</small>`;
@@ -6027,7 +6139,7 @@ function dictDo(a, i) {
   if (a === 'away') return send({ t: 'sit', v: true });
   if (a === 'back') return send({ t: 'sit', v: false });
   const m = { dnom: ['dnom', dSel], ja: ['dvote', true], nein: ['dvote', false], ddisc: ['ddisc', i], denact: ['denact', i], dveto: ['dveto', null],
-    vyes: ['dvetoans', true], vno: ['dvetoans', false], dpow: ['dpow', dSel], dok: ['dpow', ''] }[a];
+    vyes: ['dvetoans', true], vno: ['dvetoans', false], dpow: ['dpow', dSel], dok: ['dpow', ''], dconf: ['dconf', null] }[a];
   if (!m) return;
   if ((a === 'dnom' || a === 'dpow') && !dSel) return;
   send({ t: 'act', a: m[0], amount: m[1] });
@@ -7707,7 +7819,7 @@ const STAT_ROWS = {
   bj: ['games', 'wins', 'winrate', 'rounds', 'wonR', 'hits', 'stands', 'busts', 'bjs', 'bigPot'],
   pres: ['games', 'wins', 'winrate', 'rounds', 'kings', 'beggars', 'plays', 'passes', 'cards', 'revos'],
   bunk: ['games', 'wins', 'winrate', 'kicked', 'saved', 'bestPct', 'reveals', 'actions', 'votes'],
-  dict: ['games', 'wins', 'winrate', 'asLib', 'libWins', 'asFas', 'asDict', 'fasWins', 'presT', 'chanT', 'libLaws', 'fasLaws', 'invs', 'dKills', 'dKilled', 'dictElected'],
+  dict: ['games', 'wins', 'winrate', 'asLib', 'libWins', 'asFas', 'asDict', 'fasWins', 'presT', 'chanT', 'libLaws', 'fasLaws', 'invs', 'dKills', 'dKilled', 'dictElected', 'confs', 'ousted'],
   wolf: ['games', 'wins', 'winrate', 'asWolf', 'wolfWins', 'asVill', 'survived', 'killed', 'lynched', 'kills', 'seerChecks', 'saves', 'poisons', 'shots', 'votes', 'goodVotes'],
 };
 async function openProfile(uid) {
